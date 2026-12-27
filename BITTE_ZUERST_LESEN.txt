@@ -1,4 +1,4 @@
-﻿Lehrkräfte-Paket Deutsch B1
+﻿Lern- und Lehrpaket Deutsch B1
 ===========================
 
 1. Bitte zuerst die Datei  00_Start.html  mit einem Doppelklick öffnen.
@@ -15,3 +15,4 @@
 
 In diesem Paket gibt es keine Markdown-Dateien. Alle Dokumente sind HTML.
 Bitte den Ordner "Lehrer_DE_B1_github" immer vollständig kopieren, damit alle Links funktionieren.
+
