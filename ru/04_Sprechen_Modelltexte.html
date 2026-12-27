@@ -43,7 +43,7 @@ a:hover{text-decoration:underline}
 .doc strong{font-weight:700}
 .table-wrap{overflow-x:auto;margin:1em 0 1.5em;border-radius:12px}
 .doc table{border-collapse:collapse;width:100%;font-size:.94rem;line-height:1.5}
-.doc th,.doc td{border:1px solid #dbe3ec;padding:10px 12px;text-align:left;vertical-align:top}
+.doc th,.doc td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
 .doc th{background:#f3f7fb;font-weight:700}
 .doc tbody tr:nth-child(even) td{background:#fafcfe}
 .doc blockquote{margin:1em 0;padding:.6em 1em;border-left:4px solid var(--accent);background:#f5f9fd;border-radius:0 10px 10px 0}
@@ -53,7 +53,7 @@ a:hover{text-decoration:underline}
 @media print{.topbar,.foot,.no-print{display:none!important}body{background:#fff;font-size:11pt;line-height:1.45}.page{max-width:none;padding:0}.doc{border:0;box-shadow:none;border-radius:0;padding:0}.doc h2,.doc h3{break-after:avoid}.doc table,.doc tr,.doc li{break-inside:avoid}a{color:#000;text-decoration:none}.table-wrap{overflow:visible}}.hero{background:linear-gradient(135deg,#ffffff 0%,#edf4fb 55%,#f7fbff 100%);border:1px solid var(--line);border-radius:24px;padding:38px 38px 32px;box-shadow:var(--shadow);margin-bottom:28px}
 .eyebrow{font-size:12px;font-weight:760;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:8px}
 .hero h1{font-size:2.35rem;line-height:1.15;margin:0 0 12px;letter-spacing:-.02em}
-.lead{font-size:1.06rem;color:#3a4858;max-width:76ch;margin:0 0 20px}
+.lead{font-size:1.06rem;color:var(--muted);max-width:76ch;margin:0 0 20px}
 .cta-row{display:flex;flex-wrap:wrap;gap:10px}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;font-weight:650;font-size:15px;line-height:1.3;transition:all .15s ease}
 .btn:hover{border-color:#bfd0e2;color:var(--accent);text-decoration:none;transform:translateY(-1px);box-shadow:0 4px 12px rgba(15,23,42,.05)}
@@ -67,7 +67,7 @@ h2.sec .sub{font-weight:500;color:var(--muted);font-size:.9rem;margin-left:8px}
 .step-num{flex:0 0 auto;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:14px}
 .step b{display:block;font-size:15.5px;line-height:1.3}
 .step small{color:var(--muted);font-size:12.5px}
-.step p{margin:6px 0 8px;font-size:13.8px;line-height:1.5;color:#445365}
+.step p{margin:6px 0 8px;font-size:13.8px;line-height:1.5;color:var(--muted)}
 .step a{font-size:13.5px;font-weight:650;text-decoration:none}
 .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .doc-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 20px 18px;text-decoration:none;color:var(--ink);box-shadow:0 1px 2px rgba(16,24,40,.03);transition:all .18s ease}
@@ -75,11 +75,11 @@ h2.sec .sub{font-weight:500;color:var(--muted);font-size:.9rem;margin-left:8px}
 .doc-kicker{font-size:11.5px;font-weight:760;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:5px}
 .doc-kicker.teal{color:var(--teal)}
 .doc-card h3{margin:0 0 6px;font-size:1.12rem;line-height:1.3}
-.doc-card p{margin:0 0 14px;font-size:14px;line-height:1.55;color:#445365;flex:1}
+.doc-card p{margin:0 0 14px;font-size:14px;line-height:1.55;color:var(--muted);flex:1}
 .go{font-size:13.5px;font-weight:700;color:var(--accent)}
 .big-open{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;background:linear-gradient(135deg,#f2faf8 0%,#f0f6fc 100%);border:1px solid #d7e8e4;border-radius:20px;padding:22px 24px;margin-bottom:12px}
 .big-open h3{margin:0 0 5px;font-size:1.18rem}
-.big-open p{margin:0;font-size:14.2px;color:#445365;max-width:72ch}
+.big-open p{margin:0;font-size:14.2px;color:var(--muted);max-width:72ch}
 .mat-grid{display:grid;grid-template-columns:1fr;gap:14px}
 .panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 22px 16px;box-shadow:0 1px 2px rgba(16,24,40,.03)}
 .panel h3{margin:0 0 4px;font-size:1.12rem}
@@ -87,25 +87,37 @@ h2.sec .sub{font-weight:500;color:var(--muted);font-size:.9rem;margin-left:8px}
 .panel .small{margin:0 0 12px;font-size:13.6px;color:var(--muted);line-height:1.5}
 .chapter{display:flex;align-items:center;gap:12px;padding:10px 10px;border-radius:12px;text-decoration:none;color:var(--ink);border:1px solid transparent;transition:all .15s ease}
 .chapter:hover{background:#f5f8fb;border-color:#e6ebf1;text-decoration:none}
-.chapter .num{flex:0 0 auto;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#eef4fa;color:var(--accent);font-weight:800;font-size:13px}
+.chapter .num{flex:0 0 auto;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:13px}
 .chapter .t{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
 .chapter .t b{font-size:14.6px;font-weight:650}
 .chapter .t small{font-size:12.3px;color:var(--muted);margin-top:2px}
-.chapter .arr{color:#98a7b8;font-size:15px}
+.chapter .arr{color:var(--muted);font-size:15px}
 .chapter:hover .arr{color:var(--accent)}
 .map td:first-child{text-align:center;font-weight:800;color:var(--accent);width:70px}
 .map td a{font-weight:600}
 .info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .info{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 18px}
 .info h4{margin:0 0 5px;font-size:14.5px}
-.info p{margin:0;font-size:13.6px;line-height:1.55;color:#445365}
+.info p{margin:0;font-size:13.6px;line-height:1.55;color:var(--muted)}
 .endnote{margin:24px 0 0;font-size:13px;color:var(--muted);text-align:center}
 @media (max-width:900px){.steps,.cards,.info-grid{grid-template-columns:1fr}.hero{padding:26px 22px}.hero h1{font-size:1.85rem}}
 @media print{.hero,.big-open,.panel,.doc-card,.step,.info{box-shadow:none}.doc-card:hover{transform:none}}[data-theme="dark"]{--bg:#0f1720;--panel:#16202b;--ink:#e6edf5;--muted:#a7b5c4;--line:#2a3745;--accent:#6ab0f3;--accent-soft:#18324a;--teal:#3dd6c3;--teal-soft:#153331;--amber:#f2b06a;--amber-soft:#3a2b17;--shadow:0 1px 2px rgba(0,0,0,.25),0 10px 28px rgba(0,0,0,.35)}
 [data-theme="dark"] .topbar{background:rgba(15,23,32,.88);border-bottom-color:#243242}
 [data-theme="dark"] .print-btn,[data-theme="dark"] .lang-btn,[data-theme="dark"] .theme-btn{background:#1a2633;color:var(--ink);border-color:#2f3e4f}
+[data-theme="dark"] .print-btn:hover,[data-theme="dark"] .lang-btn:hover,[data-theme="dark"] .theme-btn:hover{background:#223043;border-color:#3a4f63}
 [data-theme="dark"] .lang-btn{color:var(--accent)}
 [data-theme="dark"] .nav a:hover{background:#1a2633}
+[data-theme="dark"] .btn{background:#1a2633;color:var(--ink);border-color:#2f3e4f}
+[data-theme="dark"] .btn:hover{background:#223043;border-color:#3a4f63;color:var(--accent)}
+[data-theme="dark"] .btn.primary{background:var(--accent);border-color:var(--accent);color:#0f1720}
+[data-theme="dark"] .btn.primary:hover{background:#8bc5f7;border-color:#8bc5f7;color:#0f1720}
+[data-theme="dark"] .btn.ghost{background:transparent;color:var(--ink);border-color:#2f3e4f}
+[data-theme="dark"] .btn.ghost:hover{background:#1a2633;color:var(--accent)}
+[data-theme="dark"] .hero .lead,[data-theme="dark"] .step p,[data-theme="dark"] .doc-card p,[data-theme="dark"] .big-open p,[data-theme="dark"] .info p,[data-theme="dark"] .panel .small,[data-theme="dark"] .endnote{color:var(--muted)}
+[data-theme="dark"] .chapter .arr{color:#7f93a8}
+[data-theme="dark"] .chapter .t small{color:var(--muted)}
+[data-theme="dark"] .doc th,[data-theme="dark"] .doc td{border-color:var(--line)}
+[data-theme="dark"] .foot{color:var(--muted)}
 [data-theme="dark"] .doc th{background:#182432}
 [data-theme="dark"] .doc tbody tr:nth-child(even) td{background:#131c26}
 [data-theme="dark"] .doc code{background:#182432;border-color:#2a3745}
@@ -681,6 +693,8 @@ h2.sec .sub{font-weight:500;color:var(--muted);font-size:.9rem;margin-left:8px}
 <div class="foot no-print">Lehrkräfte-Paket Deutsch B1 · <a href="index.html">Startseite</a> · <a href="01_Leitfaden.html">Руководство</a> · <a href="02_Stundenplan.html">План уроков</a> · <a href="03_Bewertungsbogen.html">Оценочный лист</a> · <a href="04_Sprechen_Modelltexte.html">Модельные тексты</a></div>
 <script>(function(){var k='lehrer-b1-theme';function apply(t){document.documentElement.setAttribute('data-theme',t);var b=document.getElementById('themeBtn');if(b){var dark=t==='dark';b.textContent=dark?'☀️':'🌙';var lang=document.documentElement.lang||'de';var label=dark?(lang==='ru'?'Светлая тема':'Helles Thema'):(lang==='ru'?'Тёмная тема':'Dunkles Thema');b.title=label;b.setAttribute('aria-label',label);}}var t=document.documentElement.getAttribute('data-theme')||'light';apply(t);window.__toggleTheme=function(){t=(document.documentElement.getAttribute('data-theme')==='dark')?'light':'dark';try{localStorage.setItem(k,t);}catch(e){}apply(t);};})();</script></body>
 </html>
+
+
 
 
 
