@@ -2,7 +2,7 @@
 ===========================
 
 1. Bitte zuerst die Datei  00_Start.html  mit einem Doppelklick öffnen.
-   Sie öffnet sich im Browser (Chrome, Edge oder Firefox) – ohne Installation.
+   Sie öffnet sich im Browser über einen Link (Chrome, Edge oder Firefox) – ohne Installation und ohne Registrierung; bei Bedarf kann der Ordner gespeichert und offline genutzt werden.
 
 2. Auf der Startseite finden Sie:
    - den Leitfaden für Lehrkräfte (zuerst lesen),
@@ -15,4 +15,5 @@
 
 In diesem Paket gibt es keine Markdown-Dateien. Alle Dokumente sind HTML.
 Bitte den Ordner "Lehrer_DE_B1_github" immer vollständig kopieren, damit alle Links funktionieren.
+
 
