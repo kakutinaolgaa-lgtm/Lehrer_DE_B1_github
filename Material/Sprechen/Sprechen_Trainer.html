@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprechen B1 · Aussprache-Trainer</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%87%A9%F0%9F%87%AA%3C/text%3E%3C/svg%3E">
+<script>
+  try{
+    const t = localStorage.getItem('sprechen_b1_theme_v1') ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.dataset.theme = t;
+  }catch(e){}
+</script>
+<style>
+  :root{
+    --bg:#f4f6f3;
+    --bg-glow:rgba(63,139,102,.10);
+    --panel:#ffffff;
+    --panel-2:#fafbf9;
+    --ink:#1c2620;
+    --muted:#68776d;
+    --accent:#2f6b4f;
+    --accent-2:#3f8b66;
+    --accent-ink:#ffffff;
+    --accent-soft:#e4f0e9;
+    --line:#e3e8e2;
+    --danger:#b45309;
+    --shadow:0 1px 2px rgba(16,24,20,.05), 0 10px 30px -14px rgba(16,24,20,.18);
+    --shadow-sm:0 1px 2px rgba(16,24,20,.05);
+    --radius:14px;
+    --spk-a:#2f6b4f;
+    --spk-a-bg:#eef7f2;
+    --spk-a-line:#8fc4a8;
+    --spk-b:#8a5a2b;
+    --spk-b-bg:#fbf5ee;
+    --spk-b-line:#e2c39a;
+    color-scheme:light;
+  }
+  html[data-theme="dark"]{
+    --bg:#0e1512;
+    --bg-glow:rgba(92,185,140,.10);
+    --panel:#141d18;
+    --panel-2:#18231d;
+    --ink:#e7efe9;
+    --muted:#93a79a;
+    --accent:#5cb98c;
+    --accent-2:#7fd0a9;
+    --accent-ink:#0c1410;
+    --accent-soft:#1d2f26;
+    --line:#243129;
+    --danger:#f0a35e;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 14px 40px -18px rgba(0,0,0,.7);
+    --shadow-sm:0 1px 2px rgba(0,0,0,.35);
+    --spk-a:#7fd0a9;
+    --spk-a-bg:#15231d;
+    --spk-a-line:#34614d;
+    --spk-b:#f0bf7a;
+    --spk-b-bg:#241d14;
+    --spk-b-line:#6b542f;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    background:
+      radial-gradient(1100px 500px at 85% -10%, var(--bg-glow), transparent 60%),
+      radial-gradient(900px 500px at -10% 30%, var(--bg-glow), transparent 55%),
+      var(--bg);
+    color:var(--ink);
+    font-size:15px;
+    line-height:1.55;
+    min-height:100vh;
+    transition:background-color .25s ease, color .25s ease;
+  }
+  ::selection{background:var(--accent-soft); color:var(--ink)}
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-thumb{background:var(--line); border-radius:999px; border:3px solid transparent; background-clip:padding-box}
+  ::-webkit-scrollbar-thumb:hover{background:var(--muted); background-clip:padding-box}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+
+  header{
+    position:sticky; top:0; z-index:20;
+    display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center;
+    padding:10px 18px;
+    background:var(--panel);
+    border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow-sm);
+  }
+  @supports (backdrop-filter: blur(1px)){
+    header{background:color-mix(in srgb, var(--panel) 78%, transparent); backdrop-filter:blur(14px) saturate(1.2)}
+  }
+  .brand{display:flex; align-items:center; gap:9px; margin-right:8px; font-weight:700; letter-spacing:-.01em; white-space:nowrap}
+  .logo{
+    width:28px;height:28px;border-radius:9px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:var(--accent-ink);
+    font-size:15px;font-weight:800;
+    box-shadow:0 4px 12px -4px rgba(47,107,79,.5);
+  }
+  .brand small{display:block; font-size:11px; color:var(--muted); font-weight:500; letter-spacing:.02em}
+  .spacer{flex:1 1 auto}
+  .ctl{display:flex; align-items:center; gap:6px; font-size:12.5px; color:var(--muted); white-space:nowrap}
+  .ctl select,.ctl input[type=number]{
+    font:inherit; font-size:12.5px; padding:4px 7px; border:1px solid var(--line);
+    border-radius:9px; background:var(--panel-2); color:var(--ink); max-width:180px;
+  }
+  .ctl input[type=range]{width:110px; accent-color:var(--accent)}
+  input[type=range]{
+    -webkit-appearance:none; appearance:none; height:4px; border-radius:999px;
+    background:linear-gradient(90deg,var(--accent),var(--accent-2)); outline-offset:6px;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none; width:15px;height:15px;border-radius:50%;
+    background:var(--panel); border:2px solid var(--accent); box-shadow:var(--shadow-sm); cursor:pointer;
+  }
+  button{
+    font:inherit; font-size:13px; border:1px solid var(--line); background:var(--panel-2);
+    color:var(--ink); border-radius:10px; padding:6px 11px; cursor:pointer;
+    transition:border-color .15s ease, color .15s ease, transform .12s ease, background .15s ease, box-shadow .15s ease;
+  }
+  button:hover{border-color:var(--accent); color:var(--accent); transform:translateY(-1px)}
+  button:active{transform:translateY(0)}
+  button.primary{
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    color:var(--accent-ink); border-color:transparent; font-weight:600;
+    box-shadow:0 6px 16px -8px rgba(47,107,79,.6);
+  }
+  button.primary:hover{color:var(--accent-ink); filter:brightness(1.06)}
+  button.icon{width:36px; height:34px; padding:0; font-size:15px; display:grid; place-items:center}
+  button.ghost{background:transparent}
+
+  .layout{display:grid; grid-template-columns:310px minmax(0,1fr); align-items:start}
+  aside{
+    position:sticky; top:55px; max-height:calc(100vh - 55px); overflow:auto;
+    padding:14px 12px 20px; border-right:1px solid var(--line);
+    background:var(--panel);
+    transition:background-color .25s ease;
+  }
+  .search-wrap{position:relative; margin:2px 4px 12px}
+  .search-wrap input{
+    width:100%; font:inherit; font-size:13px; padding:8px 11px 8px 32px;
+    border:1px solid var(--line); border-radius:10px; background:var(--panel-2); color:var(--ink);
+  }
+  .search-wrap input::placeholder{color:var(--muted)}
+  .search-wrap::before{
+    content:"⌕"; position:absolute; left:11px; top:50%; transform:translateY(-52%);
+    color:var(--muted); font-size:15px; pointer-events:none;
+  }
+  .chapter{margin:0 0 8px}
+  .chapter-head{
+    display:flex; align-items:center; gap:8px; width:100%; text-align:left;
+    border:0; background:transparent; padding:8px 8px; margin:2px 0; border-radius:10px;
+    cursor:pointer; font:inherit; color:var(--muted);
+  }
+  .chapter-head:hover{background:var(--panel-2); color:var(--ink)}
+  .chapter-head h3{
+    font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:inherit;
+    margin:0; font-weight:700; flex:1;
+  }
+  .chapter-head .chev{font-size:11px; color:var(--muted); transition:transform .15s ease}
+  .chapter.open .chapter-head .chev{transform:rotate(90deg)}
+  .chapter-count{font-size:10px; color:var(--muted); font-variant-numeric:tabular-nums}
+  .chapter-topics{display:none; flex-direction:column; gap:1px; padding:2px 0 4px}
+  .chapter.open .chapter-topics{display:flex}
+  .topic-btn{
+    display:flex; flex-direction:column; gap:4px; width:100%; text-align:left;
+    border:0; background:transparent; padding:7px 9px; border-radius:10px; cursor:pointer;
+    font:inherit; font-size:13px; color:var(--ink); line-height:1.35;
+    transition:background .15s ease, color .15s ease;
+  }
+  .topic-btn:hover{background:var(--accent-soft); transform:none; color:var(--ink); border-color:transparent}
+  .topic-btn.active{background:var(--accent-soft); font-weight:600}
+  .topic-btn .row{display:flex; justify-content:space-between; gap:8px; align-items:baseline}
+  .topic-btn .num{
+    color:var(--muted); font-variant-numeric:tabular-nums; font-size:11px; white-space:nowrap;
+    background:var(--panel); border:1px solid var(--line); padding:1px 7px; border-radius:999px;
+  }
+  .topic-btn.active .num,.topic-btn:hover .num{border-color:transparent; background:var(--panel)}
+  .bar{height:3px; border-radius:999px; background:var(--line); overflow:hidden}
+  .bar > i{display:block; height:100%; width:0; border-radius:999px; background:linear-gradient(90deg,var(--accent),var(--accent-2)); transition:width .3s ease}
+  .global-stats{margin:14px 6px 0; padding-top:12px; border-top:1px solid var(--line); font-size:12px; color:var(--muted)}
+  .global-stats .row{display:flex; justify-content:space-between; margin-bottom:6px}
+  .global-stats strong{color:var(--ink); font-variant-numeric:tabular-nums}
+
+  main{padding:22px 26px 80px; min-width:0; max-width:1000px}
+  .topic-head{display:flex; flex-wrap:wrap; gap:8px 12px; align-items:baseline; margin:0 0 4px}
+  .topic-head h2{margin:0; font-size:22px; line-height:1.3; letter-spacing:-.015em}
+  .badge{
+    font-size:11.5px; padding:3px 9px; border-radius:999px; background:var(--accent-soft);
+    color:var(--accent); white-space:nowrap; font-weight:600; border:1px solid transparent;
+  }
+  .badge.progress{background:var(--panel); color:var(--muted); border-color:var(--line); font-weight:500}
+  .actions{display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 18px}
+  .lines-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:10px 12px;
+  }
+  .line{
+    display:grid; grid-template-columns:40px minmax(0,1fr) auto; gap:10px;
+    align-items:start; padding:8px 8px; border-radius:10px; border:1px solid transparent;
+    transition:background .15s ease, border-color .15s ease, box-shadow .15s ease;
+  }
+  .line + .line{margin-top:1px}
+  .line:hover{background:var(--panel-2); border-color:var(--line)}
+  .line.playing{background:var(--accent-soft); border-color:color-mix(in srgb, var(--accent) 30%, transparent)}
+  .line.learned .txt{color:var(--muted)}
+  .line.learned .txt::after{content:" ✓"; color:var(--accent); font-weight:800}
+  .spk{
+    font-size:10.5px; font-weight:800; color:var(--muted); text-align:center;
+    padding-top:5px; font-variant-numeric:tabular-nums; letter-spacing:.02em;
+  }
+  .spk:empty::before{content:"·"; color:var(--line); font-size:16px}
+  .spk-badge{
+    display:inline-grid; place-items:center; min-width:28px; min-height:28px;
+    padding:0 6px; border-radius:8px; font-size:11px; font-weight:800; line-height:1;
+    letter-spacing:.02em; border:1px solid transparent;
+  }
+  .line.spk-a{background:var(--spk-a-bg); box-shadow:inset 3px 0 0 var(--spk-a-line)}
+  .line.spk-b{background:var(--spk-b-bg); box-shadow:inset 3px 0 0 var(--spk-b-line)}
+  .line.spk-a .spk-badge{color:var(--spk-a); background:color-mix(in srgb,var(--spk-a) 13%, transparent); border-color:color-mix(in srgb,var(--spk-a) 18%, transparent)}
+  .line.spk-b .spk-badge{color:var(--spk-b); background:color-mix(in srgb,var(--spk-b) 13%, transparent); border-color:color-mix(in srgb,var(--spk-b) 18%, transparent)}
+  .line.spk-x{box-shadow:inset 3px 0 0 var(--line)}
+  .line.spk-x .spk-badge{color:var(--muted); background:var(--panel-2); border-color:var(--line)}
+  .line.spk-a:hover{background:color-mix(in srgb, var(--spk-a-bg) 55%, var(--panel-2))}
+  .line.spk-b:hover{background:color-mix(in srgb, var(--spk-b-bg) 55%, var(--panel-2))}
+  .line.playing,.line.playing:hover,.line.spk-a.playing,.line.spk-b.playing,.line.spk-x.playing{background:var(--accent-soft); border-color:color-mix(in srgb, var(--accent) 30%, transparent)}
+  .line.playing.spk-a,.line.playing.spk-b,.line.playing.spk-x{box-shadow:inset 3px 0 0 var(--accent)}
+  .dialog-legend{display:flex; flex-wrap:wrap; gap:8px 14px; margin:0 0 10px; font-size:12px; color:var(--muted)}
+  .dialog-legend span{display:inline-flex; align-items:center; gap:6px}
+  .dialog-legend i{width:10px; height:10px; border-radius:3px; display:inline-block}
+  .txt{min-width:0; overflow-wrap:anywhere}
+  .tr{
+    display:none; margin-top:5px; font-size:13px; line-height:1.45;
+    color:var(--muted); padding:6px 8px; border-left:2px solid var(--line);
+    background:color-mix(in srgb, var(--panel-2) 70%, transparent); border-radius:0 8px 8px 0;
+  }
+  .line.show-ru .tr{display:block}
+  body.show-all-ru .line .tr{display:block}
+  body.show-all-ru .line.no-ru .tr{display:none}
+  .btns{display:flex; gap:1px; opacity:.45; transition:opacity .15s ease}
+  .line:hover .btns,.line.playing .btns,.line.learned .btns,.tpl:hover .btns{opacity:1}
+  .btns button{
+    border:0; background:transparent; padding:3px 6px; font-size:14px; border-radius:7px;
+    line-height:1; min-width:28px; box-shadow:none;
+  }
+  .btns button:hover{background:var(--accent-soft); transform:none}
+  .btns button.on{background:var(--accent-soft); color:var(--accent)}
+  .btns button.recording{background:#fde6e6; color:#b3001b; animation:pulse 1s infinite}
+  html[data-theme="dark"] .btns button.recording{background:#3a1f22; color:#ff8d9b}
+  @keyframes pulse{50%{opacity:.55}}
+  .tpl-title{
+    margin:26px 0 10px; font-size:12px; color:var(--muted); text-transform:uppercase;
+    letter-spacing:.07em; font-weight:700;
+  }
+  .tpl-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:10px 12px;
+  }
+  .tpl{
+    display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px; align-items:start;
+    padding:7px 8px; border-radius:10px; transition:background .15s ease;
+  }
+  .tpl:hover{background:var(--panel-2)}
+  .tpl .txt{font-style:italic}
+  .hint{font-size:12px; color:var(--muted); margin:12px 2px 0; max-width:80ch}
+  .u-toolbar{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin:0 0 14px;padding:0 2px}
+  .u-block{margin:0 0 10px; padding:10px 0 2px; border-top:1px solid var(--line)}
+  .u-block:first-of-type{border-top:0; padding-top:0}
+  .u-head{display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin:4px 4px 8px}
+  .u-toggle{display:flex;align-items:flex-start;gap:10px;flex:1;min-width:0;text-align:left;border:0;background:transparent;padding:4px 0;color:inherit;cursor:pointer;box-shadow:none}
+  .u-toggle:hover{transform:none;color:inherit}
+  .u-toggle .chev{font-size:12px;color:var(--muted);margin-top:3px;transition:transform .15s ease}
+  .u-block.open .u-toggle .chev{transform:rotate(90deg)}
+  .u-head-text{min-width:0}
+  .u-title{font-size:14px; font-weight:700; color:var(--ink)}
+  .u-count{font-size:11px;color:var(--muted);font-weight:600;margin-left:6px}
+  .u-hint{font-size:12px; color:var(--muted); margin-top:2px}
+  .u-play{white-space:nowrap;flex:0 0 auto}
+  .u-body{display:none}
+  .u-block.open .u-body{display:block}
+  .kbd{
+    font-family:ui-monospace,Consolas,monospace; font-size:11px; padding:1px 5px;
+    border:1px solid var(--line); border-bottom-width:2px; border-radius:5px; background:var(--panel);
+  }
+  .empty{color:var(--muted); padding:24px 8px}
+  kbd{background:var(--panel); border:1px solid var(--line); border-bottom-width:2px; border-radius:5px; padding:0 5px; font-family:ui-monospace,Consolas,monospace; font-size:11px}
+  @media (max-width:920px){
+    .layout{grid-template-columns:1fr}
+    aside{position:static; max-height:none; border-right:0; border-bottom:1px solid var(--line)}
+    .chapter-topics{display:grid; grid-template-columns:1fr 1fr; gap:2px}
+    main{padding:18px 16px 60px}
+    header{padding:9px 12px}
+  }
+  @media (max-width:560px){
+    .chapter-topics{grid-template-columns:1fr}
+    .ctl select{max-width:130px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important; animation:none !important; scroll-behavior:auto !important}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">S</span><span>Sprechen B1 · Trainer<small id="brand-sub">Goethe · Präsentation &amp; Diskussion</small></span></div>
+  <span class="spacer"></span>
+  <label class="ctl" id="lbl-voice" title="Deutsche Stimme">🗣 <select id="voice"></select></label>
+  <label class="ctl" id="lbl-rate" title="Sprechgeschwindigkeit"><span id="lbl-rate-t">Tempo</span> <input id="rate" type="range" min="0.5" max="1.2" step="0.05" value="0.9"></label>
+  <label class="ctl" id="lbl-pause" title="Pause zwischen Sätzen"><span id="lbl-pause-t">Pause</span> <input id="pause" type="number" min="0" max="5" step="0.5" value="1" style="width:56px"> <span id="lbl-pause-s">s</span></label>
+  <label class="ctl" id="lbl-repeat" title="Jede Phrase wiederholen"><span id="lbl-repeat-t">Wiederh.</span> <input id="repeat" type="number" min="1" max="3" value="1" style="width:48px"></label>
+  <button id="stop" class="icon" title="Sprachausgabe stoppen">⏹</button>
+  <button id="lang" class="icon ghost" title="Auf Russisch umschalten">RU</button>
+  <button id="theme" class="icon ghost" title="Dunkles Design">🌙</button>
+</header>
+
+<div class="layout">
+  <aside>
+    <div class="search-wrap">
+      <input id="search" type="search" placeholder="Thema suchen…  ( / )" autocomplete="off">
+    </div>
+    <div id="topics"></div>
+    <div class="global-stats">
+      <div class="row"><span id="lbl-total">Insgesamt gelernt</span><strong id="global-count">0 / 0</strong></div>
+      <div class="bar"><i id="global-bar"></i></div>
+    </div>
+  </aside>
+  <main>
+    <div class="topic-head">
+      <h2 id="t-title">Thema auswählen</h2>
+      <span class="badge" id="t-part"></span>
+      <span class="badge progress" id="t-progress"></span>
+    </div>
+    <div class="actions">
+      <button class="primary" id="play-all">🔊 Ganzer Text</button>
+      <button id="play-tpl">📐 Nur Redemittel</button>
+      <button id="slow-mode">🐢 Langsam: aus</button>
+      <button id="toggle-ru">RU Übersetzung: aus</button>
+      <button id="reset" class="ghost">↺ Fortschritt zurücksetzen</button>
+    </div>
+    <div class="lines-card" id="lines"></div>
+    <p class="hint" id="hint">🔊 — vorlesen, 🐢 — langsam, ● / ▶ — eigene Stimme aufnehmen und vergleichen (falls Mikrofon erlaubt), ✓ — als gelernt markieren. Fortschritt wird automatisch gespeichert. <kbd>/</kbd> — Themensuche.</p>
+  </main>
+</div>
+
+<script>
+const TOPICS = [{"chapter":"Sprechen B1 · Kapitel 1 «Gute Reise!»","title":"1.1 «Meine schönste Reise» · Teil 1 (Präsentation)","part":"Teil 1 · Präsentation","lines":[{"sp":"","de":"Guten Tag!","ru":"Добрый день!"},{"sp":"","de":"Ich möchte heute über meine schönste Reise sprechen.","ru":"Сегодня я хочу рассказать о своём самом лучшем путешествии."},{"sp":"","de":"Letztes Jahr bin ich mit meiner Familie ans Meer gefahren.","ru":"В прошлом году я ездил(а) с семьёй на море."},{"sp":"","de":"Wir haben eine Woche in einer kleinen Stadt am Strand verbracht.","ru":"Мы провели неделю в маленьком городке на берегу."},{"sp":"","de":"Die Reise war sehr schön, weil wir viel Zeit zusammen hatten und das Wetter toll war.","ru":"Поездка была очень хорошей, потому что у нас было много времени вместе и погода была отличной."},{"sp":"","de":"Ein wichtiger Moment war ein Ausflug mit dem Boot.","ru":"Важным моментом была прогулка на лодке."},{"sp":"","de":"Wir haben Delfine gesehen, und ich habe viele Fotos gemacht.","ru":"Мы видели дельфинов, и я сделал(а) много фотографий."},{"sp":"","de":"Das war ein Erlebnis, das ich nie vergessen werde.","ru":"Это было событие, которое я никогда не забуду."},{"sp":"","de":"Außerdem habe ich die lokale Küche probiert.","ru":"Кроме того, я попробовал(а) местную кухню."},{"sp":"","de":"Das Essen war frisch und lecker.","ru":"Еда была свежей и вкусной."},{"sp":"","de":"Natürlich gab es auch kleine Probleme.","ru":"Конечно, были и небольшие проблемы."},{"sp":"","de":"Zum Beispiel war unser Hotelzimmer am Anfang nicht sauber, aber das Personal hat schnell geholfen.","ru":"Например, наш номер в отеле сначала был не очень чистым, но персонал быстро помог."},{"sp":"","de":"Zusammenfassend kann ich sagen, dass diese Reise für mich etwas Besonderes war.","ru":"Подводя итог, я могу сказать, что эта поездка была для меня чем-то особенным."},{"sp":"","de":"Ich habe mich gut erholt und viele schöne Erinnerungen gesammelt.","ru":"Я хорошо отдохнул(а) и собрал(а) много приятных воспоминаний."},{"sp":"","de":"Vielen Dank fürs Zuhören!","ru":"Спасибо за внимание!"}]},{"chapter":"Sprechen B1 · Kapitel 1 «Gute Reise!»","title":"1.2 «Urlaub: lieber in der Gruppe oder allein?» · Teil 2 (Diskussion)","part":"Teil 2 · Diskussion","lines":[{"sp":"A","de":"Hallo! Lass uns darüber sprechen, wie man am besten Urlaub macht.","ru":"Привет! Давай поговорим о том, как лучше всего проводить отпуск."},{"sp":"A","de":"Reist du lieber allein oder in einer Gruppe?","ru":"Ты предпочитаешь путешествовать один/одна или в группе?"},{"sp":"B","de":"Ich reise lieber mit Freunden.","ru":"Я предпочитаю путешествовать с друзьями."},{"sp":"B","de":"Das macht mehr Spaß, weil man Erlebnisse teilen kann.","ru":"Так веселее, потому что можно делиться впечатлениями."},{"sp":"B","de":"Wie siehst du das?","ru":"А ты как думаешь?"},{"sp":"A","de":"Ich verstehe deinen Punkt.","ru":"Я понимаю твою точку зрения."},{"sp":"A","de":"Einerseits ist es schön, zusammen zu reisen.","ru":"С одной стороны, путешествовать вместе приятно."},{"sp":"A","de":"Andererseits würde ich manchmal lieber allein fahren, weil ich dann freier planen kann.","ru":"С другой стороны, иногда я бы лучше поехал(а) один/одна, потому что тогда можно свободнее планировать."},{"sp":"B","de":"Das stimmt. Wenn man allein reist, kann man selbst entscheiden, wann man aufsteht oder was man besucht.","ru":"Это правда. Когда путешествуешь один, сам решаешь, когда вставать и что посещать."},{"sp":"B","de":"Aber es kann auch einsam sein.","ru":"Но иногда может быть одиноко."},{"sp":"A","de":"Ja, das ist wahr. Vielleicht wäre ein Kompromiss, dass man mit einer kleinen Gruppe reist.","ru":"Да, это так. Возможно, компромиссом было бы путешествовать небольшой группой."},{"sp":"B","de":"Gute Idee. In einer Gruppe kann man oft auch Geld sparen.","ru":"Хорошая идея. В группе часто можно ещё и сэкономить деньги."},{"sp":"A","de":"Genau. Zusammenfassend würde ich sagen: Es hängt von der Situation ab.","ru":"Точно. Подводя итог, я бы сказал(а): это зависит от ситуации."},{"sp":"B","de":"Da bin ich deiner Meinung. Beides hat Vorteile.","ru":"Я с тобой согласен/согласна. У обоих вариантов есть плюсы."}]},{"chapter":"Sprechen B1 · Kapitel 2 «Das ist ja praktisch!»","title":"2.1 «Ein praktisches Gerät in meinem Alltag» · Teil 1 (Präsentation)","part":"Teil 1 · Präsentation","lines":[{"sp":"","de":"Guten Tag! Heute möchte ich über ein praktisches Gerät in meinem Alltag sprechen: mein Smartphone.","ru":"Добрый день! Сегодня я хочу рассказать о полезном устройстве в моей повседневной жизни: о моём смартфоне."},{"sp":"","de":"Ich benutze mein Smartphone jeden Tag.","ru":"Я пользуюсь смартфоном каждый день."},{"sp":"","de":"Es ist ein Gerät, das mir bei vielen Dingen hilft.","ru":"Это устройство, которое помогает мне во многих делах."},{"sp":"","de":"Zum Beispiel kann ich damit telefonieren, Nachrichten schreiben und im Internet suchen.","ru":"Например, я могу звонить, писать сообщения и искать информацию в интернете."},{"sp":"","de":"Besonders praktisch finde ich, dass ich mit dem Smartphone Karten benutzen kann, um den Weg zu finden.","ru":"Особенно удобным я считаю то, что со смартфоном можно пользоваться картами и находить дорогу."},{"sp":"","de":"Außerdem nutze ich es, um meine Termine zu planen und Wecker zu stellen.","ru":"Кроме того, я использую его, чтобы планировать дела и ставить будильник."},{"sp":"","de":"Es ist auch hilfreich, schnell Fotos zu machen oder Musik zu hören.","ru":"Также удобно быстро делать фото или слушать музыку."},{"sp":"","de":"Natürlich gibt es auch Nachteile.","ru":"Конечно, есть и недостатки."},{"sp":"","de":"Manchmal verbringe ich zu viel Zeit am Handy.","ru":"Иногда я провожу слишком много времени в телефоне."},{"sp":"","de":"Deshalb versuche ich, es abends wegzulegen.","ru":"Поэтому я стараюсь убирать его вечером."},{"sp":"","de":"Zusammenfassend finde ich mein Smartphone sehr nützlich, weil es viele Funktionen in einem Gerät hat.","ru":"Подводя итог, я считаю свой смартфон очень полезным, потому что в одном устройстве много функций."},{"sp":"","de":"Vielen Dank!","ru":"Спасибо!"}]},{"chapter":"Sprechen B1 · Kapitel 2 «Das ist ja praktisch!»","title":"2.2 «Technik im Alltag: hilfreich oder problematisch?» · Teil 2 (Diskussion)","part":"Teil 2 · Diskussion","lines":[{"sp":"A","de":"Was denkst du, ist Technik im Alltag eher hilfreich oder problematisch?","ru":"Как ты думаешь, техника в повседневной жизни скорее полезна или проблематична?"},{"sp":"B","de":"Ich finde, Technik ist meistens hilfreich.","ru":"Я считаю, что техника в основном полезна."},{"sp":"B","de":"Zum Beispiel spart man Zeit bei der Arbeit. Was meinst du?","ru":"Например, она экономит время на работе. А ты что думаешь?"},{"sp":"A","de":"Das sehe ich ähnlich. Technik macht vieles einfacher.","ru":"Я думаю так же. Техника многое упрощает."},{"sp":"A","de":"Aber ich glaube, wir sind manchmal zu abhängig davon.","ru":"Но я думаю, что иногда мы слишком от неё зависим."},{"sp":"B","de":"Das stimmt. Wenn das Internet nicht funktioniert, wissen viele nicht, was sie tun sollen.","ru":"Это правда. Когда не работает интернет, многие не знают, что делать."},{"sp":"A","de":"Zwar macht Technik das Leben bequemer, aber sie kann auch stressig sein.","ru":"Хотя техника делает жизнь удобнее, она может быть и источником стресса."},{"sp":"B","de":"Ja. Ich würde vorschlagen, dass man feste Zeiten ohne Handy einplant.","ru":"Да. Я бы предложил(а) планировать время без телефона."},{"sp":"A","de":"Das ist eine gute Idee. Trotzdem möchte ich nicht ganz ohne Technik leben.","ru":"Это хорошая идея. Но всё же я не хотел(а) бы жить совсем без техники."},{"sp":"B","de":"Da bin ich deiner Meinung. Man sollte Technik bewusst nutzen.","ru":"Я с тобой согласен/согласна. Нужно использовать технику осознанно."}]},{"chapter":"Sprechen B1 · Kapitel 3 «Wendepunkte»","title":"3.1 «Ein wichtiger Wendepunkt in meinem Leben» · Teil 1 (Präsentation)","part":"Teil 1 · Präsentation","lines":[{"sp":"","de":"Guten Tag! Ich möchte heute über einen wichtigen Wendepunkt in meinem Leben sprechen.","ru":"Добрый день! Сегодня я хочу рассказать о важном переломном моменте в моей жизни."},{"sp":"","de":"Ein großer Wendepunkt war für mich der Umzug in ein anderes Land.","ru":"Большим переломным моментом для меня был переезд в другую страну."},{"sp":"","de":"Als ich beschlossen habe umzuziehen, hatte ich Angst, aber ich war auch neugierig.","ru":"Когда я решил(а) переехать, мне было страшно, но мне было и любопытно."},{"sp":"","de":"Nachdem ich angekommen war, musste ich vieles neu lernen: die Sprache, die Regeln und den Alltag.","ru":"После приезда мне пришлось многому учиться заново: языку, правилам и повседневной жизни."},{"sp":"","de":"Am Anfang war es nicht leicht, neue Freunde zu finden.","ru":"В начале было непросто найти новых друзей."},{"sp":"","de":"Aber mit der Zeit habe ich mich besser gefühlt.","ru":"Но со временем я стал(а) чувствовать себя лучше."},{"sp":"","de":"Ich habe einen Sprachkurs besucht und nette Menschen kennengelernt.","ru":"Я ходил(а) на языковой курс и познакомился/познакомилась с хорошими людьми."},{"sp":"","de":"Dadurch wurde mein Leben ganz anders.","ru":"Благодаря этому моя жизнь сильно изменилась."},{"sp":"","de":"Dieser Wendepunkt war wichtig, weil ich selbstständiger geworden bin.","ru":"Этот переломный момент был важен, потому что я стал(а) более самостоятельным/самостоятельной."},{"sp":"","de":"Zusammenfassend bin ich dankbar für diese Erfahrung.","ru":"Подводя итог, я благодарен/благодарна за этот опыт."},{"sp":"","de":"Sie hat mich stärker gemacht. Vielen Dank fürs Zuhören!","ru":"Он сделал меня сильнее. Спасибо за внимание!"}]},{"chapter":"Sprechen B1 · Kapitel 3 «Wendepunkte»","title":"3.2 «Soll man im Leben große Risiken eingehen?» · Teil 2 (Diskussion)","part":"Teil 2 · Diskussion","lines":[{"sp":"A","de":"Glaubst du, man sollte im Leben große Risiken eingehen?","ru":"Как ты думаешь, стоит ли в жизни идти на большой риск?"},{"sp":"B","de":"Das kommt darauf an. Manchmal lohnt sich ein Risiko, zum Beispiel bei einem neuen Job.","ru":"Это зависит от ситуации. Иногда риск оправдан, например ради новой работы."},{"sp":"B","de":"Was denkst du?","ru":"А что ты думаешь?"},{"sp":"A","de":"Ich bin nicht sicher. Wenn man ein großes Risiko eingeht, kann auch viel schiefgehen.","ru":"Я не уверен(а). Если идти на большой риск, многое может пойти не так."},{"sp":"B","de":"Das stimmt. Aber wenn man nie etwas wagt, lernt man vielleicht nichts Neues.","ru":"Это правда. Но если никогда не рисковать, можно так и не узнать ничего нового."},{"sp":"A","de":"Da hast du recht. Man sollte das Risiko gut planen.","ru":"В этом ты прав(а). Риск нужно хорошо планировать."},{"sp":"A","de":"Ich würde vorher mit anderen sprechen und Informationen sammeln.","ru":"Я бы сначала поговорил(а) с другими и собрал(а) информацию."},{"sp":"B","de":"Ja. Wenn man gut vorbereitet ist, hat man weniger Angst.","ru":"Да. Если хорошо подготовиться, становится не так страшно."},{"sp":"A","de":"Vielleicht sollte man kleine Risiken ausprobieren, bevor man eine große Entscheidung trifft.","ru":"Может быть, стоит попробовать небольшие риски, прежде чем принимать большое решение."},{"sp":"B","de":"Guter Vorschlag. Mut ist wichtig, aber man sollte auch vorsichtig sein.","ru":"Хорошее предложение. Смелость важна, но нужно быть и осторожным."}]},{"chapter":"Sprechen B1 · Kapitel 4 «Arbeitswelt»","title":"4.1 «Mein Traumberuf und meine Berufserfahrung» · Teil 1 (Präsentation)","part":"Teil 1 · Präsentation","lines":[{"sp":"","de":"Guten Tag! Heute möchte ich über meinen Traumberuf und meine Berufserfahrung sprechen.","ru":"Добрый день! Сегодня я хочу рассказать о профессии моей мечты и о своём профессиональном опыте."},{"sp":"","de":"Ich arbeite zurzeit als Verkäuferin.","ru":"Сейчас я работаю продавцом."},{"sp":"","de":"Die Arbeit macht mir meistens Spaß, weil ich gern mit Menschen Kontakt habe.","ru":"Работа мне в основном нравится, потому что мне нравится общаться с людьми."},{"sp":"","de":"Ich habe auch gelernt, freundlich und geduldig zu sein.","ru":"Я также научился/научилась быть дружелюбным/дружелюбной и терпеливым/терпеливой."},{"sp":"","de":"Mein Traumberuf ist aber etwas anderes.","ru":"Но профессия моей мечты — это другое."},{"sp":"","de":"Ich würde gern im Bereich Marketing arbeiten, weil mich kreative Aufgaben interessieren.","ru":"Я бы хотел(а) работать в сфере маркетинга, потому что меня интересуют творческие задачи."},{"sp":"","de":"Deshalb mache ich gerade einen Kurs und lerne Deutsch.","ru":"Поэтому сейчас я прохожу курс и учу немецкий."},{"sp":"","de":"Ich glaube, gute Sprachkenntnisse sind für meinen Traumberuf sehr wichtig.","ru":"Я думаю, что хорошие знания языка очень важны для профессии моей мечты."},{"sp":"","de":"Natürlich ist der Weg nicht einfach. Aber ich bin motiviert.","ru":"Конечно, этот путь непростой. Но я мотивирован(а)."},{"sp":"","de":"Zusammenfassend arbeite ich Schritt für Schritt an meinem Traumberuf. Vielen Dank!","ru":"Подводя итог, я шаг за шагом иду к профессии своей мечты. Спасибо!"}]},{"chapter":"Sprechen B1 · Kapitel 4 «Arbeitswelt»","title":"4.2 «Was ist wichtiger: ein gutes Gehalt oder Spaß an der Arbeit?» · Teil 2 (Diskussion)","part":"Teil 2 · Diskussion","lines":[{"sp":"A","de":"Was ist für dich wichtiger: ein gutes Gehalt oder Spaß an der Arbeit?","ru":"Что для тебя важнее: хорошая зарплата или удовольствие от работы?"},{"sp":"B","de":"Für mich ist Spaß an der Arbeit wichtiger.","ru":"Для меня важнее удовольствие от работы."},{"sp":"B","de":"Wenn die Arbeit langweilig ist, ist viel Geld auch nicht alles. Wie siehst du das?","ru":"Если работа скучная, даже большие деньги — не всё. А ты как считаешь?"},{"sp":"A","de":"Meiner Meinung nach sind beide Dinge wichtig.","ru":"По моему мнению, важны обе вещи."},{"sp":"A","de":"Ein gutes Gehalt ist nötig, weil man Miete und Essen bezahlen muss.","ru":"Хорошая зарплата нужна, потому что нужно платить за жильё и еду."},{"sp":"B","de":"Das stimmt. Aber ein freundliches Team macht den Alltag besser.","ru":"Это правда. Но дружная команда делает повседневную жизнь лучше."},{"sp":"A","de":"Zwar ist Geld wichtig, aber Gesundheit und Zufriedenheit sind wichtiger.","ru":"Хотя деньги важны, здоровье и удовлетворённость важнее."},{"sp":"B","de":"Die beste Lösung wäre ein Job, der gut bezahlt ist und auch Spaß macht.","ru":"Лучшим решением была бы работа, которая хорошо оплачивается и приносит удовольствие."},{"sp":"A","de":"Da stimme ich dir zu. Das ist aber nicht immer einfach zu finden.","ru":"Я с тобой согласен/согласна. Но такую работу не всегда легко найти."},{"sp":"B","de":"Zusammenfassend würde ich sagen: Spaß ist etwas wichtiger als Geld, aber beides zählt.","ru":"Подводя итог, я бы сказал(а): удовольствие немного важнее денег, но важно и то, и другое."}]},{"chapter":"Sprechen B1 · Kapitel 5 «Umweltfreundlich?»","title":"5.1 «Wie ich im Alltag umweltfreundlich lebe» · Teil 1 (Präsentation)","part":"Teil 1 · Präsentation","lines":[{"sp":"","de":"Guten Tag! Heute spreche ich darüber, wie ich im Alltag umweltfreundlich lebe.","ru":"Добрый день! Сегодня я расскажу о том, как я живу экологично в повседневной жизни."},{"sp":"","de":"Ich versuche, in meinem Alltag kleine Dinge zu ändern.","ru":"Я стараюсь менять в своей повседневной жизни маленькие вещи."},{"sp":"","de":"Zum Beispiel trenne ich Müll und bringe Glas und Papier zum Container.","ru":"Например, я сортирую мусор и отношу стекло и бумагу в контейнер."},{"sp":"","de":"Außerdem nehme ich oft eine Stofftasche mit, um keine Plastiktüten zu kaufen.","ru":"Кроме того, я часто беру с собой тканевую сумку, чтобы не покупать пластиковые пакеты."},{"sp":"","de":"Ich fahre auch oft mit dem Fahrrad oder mit dem Bus.","ru":"Я также часто езжу на велосипеде или на автобусе."},{"sp":"","de":"Das ist besser für die Umwelt, weil weniger CO2 produziert wird.","ru":"Это лучше для окружающей среды, потому что выделяется меньше CO2."},{"sp":"","de":"Natürlich bin ich nicht perfekt. Manchmal vergesse ich meine Tasche.","ru":"Конечно, я не идеален/идеальна. Иногда я забываю свою сумку."},{"sp":"","de":"Aber ich versuche, mich zu verbessern.","ru":"Но я стараюсь становиться лучше."},{"sp":"","de":"Zusammenfassend glaube ich: Jeder kann etwas tun, um die Umwelt zu schützen. Vielen Dank!","ru":"Подводя итог, я считаю: каждый может сделать что-то, чтобы защитить окружающую среду. Спасибо!"}]},{"chapter":"Sprechen B1 · Kapitel 5 «Umweltfreundlich?»","title":"5.2 «Sollten wir alle weniger konsumieren?» · Teil 2 (Diskussion)","part":"Teil 2 · Diskussion","lines":[{"sp":"A","de":"Denkst du, wir sollten alle weniger konsumieren?","ru":"Как ты думаешь, всем ли нам стоит меньше потреблять?"},{"sp":"B","de":"Ja, ich glaube schon. Wir kaufen oft Dinge, die wir nicht wirklich brauchen.","ru":"Да, думаю, да. Мы часто покупаем вещи, которые нам на самом деле не нужны."},{"sp":"A","de":"Da stimme ich dir zu. Viele Produkte werden schnell weggeworfen.","ru":"Я с тобой согласен/согласна. Многие вещи быстро выбрасываются."},{"sp":"B","de":"Wir sollten zum Beispiel weniger Kleidung kaufen und mehr reparieren.","ru":"Например, нам стоит покупать меньше одежды и больше чинить."},{"sp":"A","de":"Das wäre gut. Aber manchmal ist es schwer, weil günstige Produkte überall sind.","ru":"Это было бы хорошо. Но иногда это трудно, потому что дешёвые товары повсюду."},{"sp":"B","de":"Vielleicht müsste die Werbung weniger aggressiv sein.","ru":"Возможно, реклама должна быть менее агрессивной."},{"sp":"A","de":"Gute Idee. Jeder könnte auch überlegen: Brauche ich das wirklich?","ru":"Хорошая идея. Каждый мог бы подумать: действительно ли мне это нужно?"},{"sp":"B","de":"Zusammenfassend sollten wir bewusster konsumieren.","ru":"Подводя итог, нам стоит потреблять более осознанно."}]},{"chapter":"Sprechen B1 · Kapitel 6 «Zukunftsprognosen»","title":"6.1 «Wie wird unser Leben in 20 Jahren aussehen?» · Teil 1 (Präsentation)","part":"Teil 1 · Präsentation","lines":[{"sp":"","de":"Guten Tag! Ich möchte heute darüber sprechen, wie unser Leben in 20 Jahren aussehen wird.","ru":"Добрый день! Сегодня я хочу поговорить о том, как будет выглядеть наша жизнь через 20 лет."},{"sp":"","de":"Ich glaube, die Technologie wird noch wichtiger werden.","ru":"Я думаю, что технологии станут ещё важнее."},{"sp":"","de":"Viele Menschen werden von zu Hause arbeiten und mehr digitale Geräte benutzen.","ru":"Многие люди будут работать из дома и использовать больше цифровых устройств."},{"sp":"","de":"Vermutlich werden auch Autos anders sein. Vielleicht werden mehr Elektroautos auf den Straßen fahren.","ru":"Вероятно, машины тоже будут другими. Возможно, по дорогам будет ездить больше электромобилей."},{"sp":"","de":"Im Alltag werden Roboter wahrscheinlich einige Aufgaben übernehmen, zum Beispiel im Haushalt.","ru":"В повседневной жизни роботы, вероятно, возьмут на себя некоторые задачи, например по дому."},{"sp":"","de":"Dadurch werden wir mehr Zeit für Familie und Hobbys haben.","ru":"Благодаря этому у нас будет больше времени для семьи и хобби."},{"sp":"","de":"Aber es gibt auch Sorgen. Manche Menschen haben Angst, dass sie ihre Arbeit verlieren.","ru":"Но есть и опасения. Некоторые люди боятся потерять работу."},{"sp":"","de":"Deshalb müssen wir neue Fähigkeiten lernen.","ru":"Поэтому нам нужно осваивать новые навыки."},{"sp":"","de":"Zusammenfassend denke ich, dass die Zukunft viele Chancen bringt, aber auch Herausforderungen. Vielen Dank!","ru":"Подводя итог, я думаю, что будущее принесёт много возможностей, но и вызовов. Спасибо!"}]},{"chapter":"Sprechen B1 · Kapitel 6 «Zukunftsprognosen»","title":"6.2 «Werden wir in Zukunft besser oder schlechter leben?» · Teil 2 (Diskussion)","part":"Teil 2 · Diskussion","lines":[{"sp":"A","de":"Glaubst du, wir werden in Zukunft besser oder schlechter leben?","ru":"Как ты думаешь, в будущем мы будем жить лучше или хуже?"},{"sp":"B","de":"Ich hoffe, besser. Die Medizin wird sich verbessern, und viele Dinge werden einfacher werden.","ru":"Я надеюсь, что лучше. Медицина улучшится, и многие вещи станут проще."},{"sp":"A","de":"Einerseits hast du recht. Andererseits gibt es Probleme wie Klimawandel und Stress.","ru":"С одной стороны, ты прав(а). С другой стороны, есть проблемы вроде изменения климата и стресса."},{"sp":"B","de":"Vielleicht wird das Leben bequemer, aber nicht ruhiger.","ru":"Возможно, жизнь станет удобнее, но не спокойнее."},{"sp":"A","de":"Ich glaube, dass wir lernen müssen, besser mit Technik umzugehen.","ru":"Я думаю, что нам нужно научиться лучше обращаться с техникой."},{"sp":"B","de":"Ja. Auch die Bildung wird wichtig sein.","ru":"Да. Образование тоже будет важным."},{"sp":"A","de":"Es hängt davon ab, was wir heute tun.","ru":"Это зависит от того, что мы делаем сегодня."},{"sp":"B","de":"Genau. Zusammenfassend kann die Zukunft besser werden, wenn wir jetzt gute Entscheidungen treffen.","ru":"Точно. В итоге будущее может стать лучше, если мы сейчас будем принимать хорошие решения."}]},{"chapter":"Sprechen B1 · Kapitel 7 «Freundschaft und Beziehungen»","title":"7.1 «Was bedeutet Freundschaft für mich?» · Teil 1 (Präsentation)","part":"Teil 1 · Präsentation","lines":[{"sp":"","de":"Guten Tag! Heute möchte ich darüber sprechen, was Freundschaft für mich bedeutet.","ru":"Добрый день! Сегодня я хочу рассказать о том, что для меня значит дружба."},{"sp":"","de":"Für mich ist ein Freund ein Mensch, dem ich vertrauen kann.","ru":"Для меня друг — это человек, которому я могу доверять."},{"sp":"","de":"Freundschaft bedeutet, dass man in guten und in schlechten Zeiten zusammen ist.","ru":"Дружба означает, что люди рядом и в хорошие, и в плохие времена."},{"sp":"","de":"Besonders wichtig ist für mich Ehrlichkeit.","ru":"Особенно важна для меня честность."},{"sp":"","de":"Ein guter Freund sagt die Wahrheit, auch wenn sie manchmal unangenehm ist.","ru":"Хороший друг говорит правду, даже если она иногда неприятна."},{"sp":"","de":"Außerdem sollte man zusammen lachen können.","ru":"Кроме того, важно уметь вместе смеяться."},{"sp":"","de":"Natürlich gibt es manchmal Streit. Aber wenn die Freundschaft stark ist, kann man darüber sprechen.","ru":"Конечно, иногда бывают ссоры. Но если дружба крепкая, можно об этом поговорить."},{"sp":"","de":"Zusammenfassend bedeutet Freundschaft für mich Vertrauen, Respekt und gemeinsame Zeit. Vielen Dank!","ru":"Подводя итог, дружба для меня — это доверие, уважение и время вместе. Спасибо!"}]},{"chapter":"Sprechen B1 · Kapitel 7 «Freundschaft und Beziehungen»","title":"7.2 «Sind Online-Freundschaften echte Freundschaften?» · Teil 2 (Diskussion)","part":"Teil 2 · Diskussion","lines":[{"sp":"A","de":"Was denkst du? Sind Online-Freundschaften echte Freundschaften?","ru":"Как ты думаешь, онлайн-дружба — это настоящая дружба?"},{"sp":"B","de":"Ich bin der Meinung, dass sie echt sein können.","ru":"Я считаю, что она может быть настоящей."},{"sp":"B","de":"Man kann online viel reden und sich gut kennenlernen. Was meinst du?","ru":"В интернете можно много общаться и хорошо узнать друг друга. А ты как думаешь?"},{"sp":"A","de":"Das kann sein. Aber für mich ist es wichtig, jemanden auch im echten Leben zu treffen.","ru":"Может быть. Но для меня важно встречаться с человеком и в реальной жизни."},{"sp":"B","de":"Obwohl man online Kontakt hat, fehlt manchmal die persönliche Nähe.","ru":"Хотя общение онлайн есть, иногда не хватает личной близости."},{"sp":"A","de":"Trotzdem können Online-Freunde sehr wichtig sein, besonders wenn sie weit weg wohnen.","ru":"Тем не менее онлайн-друзья могут быть очень важны, особенно если они живут далеко."},{"sp":"B","de":"Vielleicht kommt es nicht darauf an, wo man sich kennenlernt, sondern wie ehrlich man ist.","ru":"Возможно, важно не то, где вы познакомились, а то, насколько вы честны друг с другом."},{"sp":"A","de":"Da stimme ich dir zu. Zusammenfassend können Online-Freundschaften echt sein, wenn Vertrauen da ist.","ru":"Я с тобой согласен/согласна. В итоге онлайн-дружба может быть настоящей, если есть доверие."}]},{"chapter":"Sprechen B1 · Kapitel 8 «Fit und gesund»","title":"8.1 «Wie ich gesund und fit bleibe» · Teil 1 (Präsentation)","part":"Teil 1 · Präsentation","lines":[{"sp":"","de":"Guten Tag! Heute möchte ich darüber sprechen, wie ich gesund und fit bleibe.","ru":"Добрый день! Сегодня я хочу рассказать о том, как я остаюсь здоровым/здоровой и в форме."},{"sp":"","de":"Für mich ist es wichtig, mich regelmäßig zu bewegen.","ru":"Для меня важно регулярно двигаться."},{"sp":"","de":"Ich gehe dreimal pro Woche spazieren oder joggen, um fit zu bleiben.","ru":"Я три раза в неделю гуляю или бегаю, чтобы быть в форме."},{"sp":"","de":"Auch die Ernährung spielt eine große Rolle.","ru":"Питание тоже играет большую роль."},{"sp":"","de":"Ich versuche, viel Gemüse und Obst zu essen und genug Wasser zu trinken.","ru":"Я стараюсь есть много овощей и фруктов и пить достаточно воды."},{"sp":"","de":"Außerdem brauche ich genug Schlaf.","ru":"Кроме того, мне нужен достаточный сон."},{"sp":"","de":"Wenn ich gut schlafe, habe ich mehr Energie und kann mich besser konzentrieren.","ru":"Когда я хорошо сплю, у меня больше энергии и мне легче сосредоточиться."},{"sp":"","de":"Manchmal ist es schwer, gesund zu leben, weil ich wenig Zeit habe.","ru":"Иногда жить здорово сложно, потому что у меня мало времени."},{"sp":"","de":"Zusammenfassend glaube ich: Kleine Schritte helfen schon, um gesünder zu leben. Vielen Dank!","ru":"Подводя итог, я думаю: даже маленькие шаги помогают жить здоровее. Спасибо!"}]},{"chapter":"Sprechen B1 · Kapitel 8 «Fit und gesund»","title":"8.2 «Sollte gesunde Ernährung Pflicht in der Schule sein?» · Teil 2 (Diskussion)","part":"Teil 2 · Diskussion","lines":[{"sp":"A","de":"Sollte gesunde Ernährung deiner Meinung nach Pflicht in der Schule sein?","ru":"Как ты думаешь, должно ли здоровое питание быть обязательной темой в школе?"},{"sp":"B","de":"Ja, ich finde das sinnvoll. Kinder sollten früh lernen, wie man sich gesund ernährt.","ru":"Да, я считаю это полезным. Дети должны рано учиться, как питаться правильно."},{"sp":"A","de":"Ich bin auch dafür. Viele Kinder essen zu viel Zucker und Fast Food.","ru":"Я тоже за. Многие дети едят слишком много сахара и фастфуда."},{"sp":"B","de":"Die Schule könnte zeigen, wie man einfach und gesund kocht.","ru":"Школа могла бы показать, как готовить просто и полезно."},{"sp":"A","de":"Andererseits sollte man die Eltern nicht ganz aus der Verantwortung nehmen.","ru":"С другой стороны, нельзя полностью снимать ответственность с родителей."},{"sp":"B","de":"Es wäre gut, wenn Schule und Eltern zusammenarbeiten würden.","ru":"Было бы хорошо, если бы школа и родители сотрудничали."},{"sp":"A","de":"Dafür spricht auch, dass gesunde Kinder sich besser konzentrieren können.","ru":"За это говорит и то, что здоровые дети лучше могут сосредоточиться."},{"sp":"B","de":"Zusammenfassend sollte gesunde Ernährung ein wichtiges Thema in der Schule sein.","ru":"Подводя итог, здоровое питание должно быть важной темой в школе."}]},{"chapter":"Sprechen B1 · Kapitel 9 «Kunstobjekte»","title":"9.1 «Ein kreatives Hobby, das mich begeistert» · Teil 1 (Präsentation)","part":"Teil 1 · Präsentation","lines":[{"sp":"","de":"Guten Tag! Ich möchte heute über ein kreatives Hobby sprechen, das mich begeistert: das Fotografieren.","ru":"Добрый день! Сегодня я хочу рассказать о творческом хобби, которое меня увлекает: о фотографии."},{"sp":"","de":"Fotografie ist für mich mehr als nur ein Hobby.","ru":"Фотография для меня больше, чем просто хобби."},{"sp":"","de":"Es ist eine Möglichkeit, besondere Momente festzuhalten.","ru":"Это способ сохранить особенные моменты."},{"sp":"","de":"Ich fotografiere gern Natur, Städte und Menschen.","ru":"Мне нравится фотографировать природу, города и людей."},{"sp":"","de":"Besonders gefällt mir, dass man die Welt anders sehen lernt.","ru":"Мне особенно нравится, что учишься видеть мир по-другому."},{"sp":"","de":"Ich habe angefangen, Fotos mit meinem Handy zu machen.","ru":"Я начал(а) снимать на телефон."},{"sp":"","de":"Später habe ich eine kleine Kamera gekauft, mit der ich bessere Bilder machen kann.","ru":"Позже я купил(а) небольшую камеру, с которой могу делать лучшие снимки."},{"sp":"","de":"Zusammenfassend ist Fotografieren für mich ein kreativer Ausgleich zum Alltag. Vielen Dank!","ru":"Подводя итог, фотография для меня — это творческий отдых от повседневности. Спасибо!"}]},{"chapter":"Sprechen B1 · Kapitel 9 «Kunstobjekte»","title":"9.2 «Brauchen wir Kunst in unserem Alltag?» · Teil 2 (Diskussion)","part":"Teil 2 · Diskussion","lines":[{"sp":"A","de":"Denkst du, wir brauchen Kunst in unserem Alltag?","ru":"Как ты думаешь, нужно ли нам искусство в повседневной жизни?"},{"sp":"B","de":"Ja, auf jeden Fall. Kunst macht das Leben bunter und interessanter.","ru":"Да, конечно. Искусство делает жизнь ярче и интереснее."},{"sp":"A","de":"Ich sehe das auch so. Kunst ist nicht nur schön, sondern auch wichtig für unsere Gefühle.","ru":"Я тоже так думаю. Искусство не только красиво, но и важно для наших чувств."},{"sp":"B","de":"Ein Bild, ein Lied oder ein Film kann Menschen berühren und zum Nachdenken bringen.","ru":"Картина, песня или фильм могут тронуть людей и заставить задуматься."},{"sp":"A","de":"Manche sagen aber, Kunst sei nicht so wichtig wie andere Dinge.","ru":"Но некоторые говорят, что искусство не так важно, как другие вещи."},{"sp":"B","de":"Das verstehe ich, aber ohne Kunst wäre das Leben langweilig.","ru":"Я это понимаю, но без искусства жизнь была бы скучной."},{"sp":"A","de":"Auch Kinder sollten in der Schule mehr mit Kunst zu tun haben.","ru":"Детям в школе тоже стоит больше соприкасаться с искусством."},{"sp":"B","de":"Da bin ich deiner Meinung. Zusammenfassend brauchen wir Kunst, weil sie uns inspiriert.","ru":"Я с тобой согласен/согласна. В итоге искусство нам нужно, потому что оно вдохновляет."}]},{"chapter":"Sprechen B1 · Kapitel 10 «Miteinander»","title":"10.1 «Ehrenamt: Warum sich Menschen engagieren» · Teil 1 (Präsentation)","part":"Teil 1 · Präsentation","lines":[{"sp":"","de":"Guten Tag! Heute möchte ich über das Thema Ehrenamt sprechen.","ru":"Добрый день! Сегодня я хочу поговорить о волонтёрстве."},{"sp":"","de":"Viele Menschen engagieren sich ehrenamtlich, zum Beispiel in Sportvereinen oder bei Hilfsorganisationen.","ru":"Многие люди занимаются волонтёрством, например в спортивных клубах или в благотворительных организациях."},{"sp":"","de":"Sie arbeiten freiwillig, ohne Geld dafür zu bekommen.","ru":"Они работают добровольно, не получая за это денег."},{"sp":"","de":"Ich finde das sehr wichtig, weil man anderen helfen kann.","ru":"Я считаю это очень важным, потому что так можно помогать другим."},{"sp":"","de":"Wer sich engagiert, macht die Gesellschaft freundlicher und stärker.","ru":"Тот, кто участвует в волонтёрстве, делает общество добрее и сильнее."},{"sp":"","de":"Ein Beispiel ist meine Nachbarin, die älteren Menschen beim Einkaufen hilft.","ru":"Пример — моя соседка, которая помогает пожилым людям с покупками."},{"sp":"","de":"Ehrenamtliche Arbeit ist auch gut für einen selbst, weil man neue Leute kennenlernt.","ru":"Волонтёрская работа полезна и для самого человека, потому что знакомишься с новыми людьми."},{"sp":"","de":"Zusammenfassend glaube ich, dass ehrenamtliches Engagement für alle wertvoll ist. Vielen Dank!","ru":"Подводя итог, я считаю, что волонтёрство ценно для всех. Спасибо!"}]},{"chapter":"Sprechen B1 · Kapitel 10 «Miteinander»","title":"10.2 «Sollte jeder Mensch ehrenamtlich arbeiten?» · Teil 2 (Diskussion)","part":"Teil 2 · Diskussion","lines":[{"sp":"A","de":"Meinst du, jeder Mensch sollte ehrenamtlich arbeiten?","ru":"Как ты думаешь, должен ли каждый человек заниматься волонтёрством?"},{"sp":"B","de":"Das wäre schön, aber ich glaube, man kann es nicht zur Pflicht machen.","ru":"Это было бы здорово, но я думаю, нельзя делать это обязанностью."},{"sp":"A","de":"Ich sehe das ähnlich. Ehrenamt sollte freiwillig sein.","ru":"Я тоже так думаю. Волонтёрство должно быть добровольным."},{"sp":"B","de":"Aber man könnte Menschen mehr motivieren, sich zu engagieren.","ru":"Но можно было бы больше мотивировать людей участвовать."},{"sp":"A","de":"Zum Beispiel könnte die Schule Projekte anbieten.","ru":"Например, школа могла бы предлагать проекты."},{"sp":"B","de":"Gute Idee. Viele haben aber wenig Zeit, weil sie arbeiten oder Kinder haben.","ru":"Хорошая идея. Но у многих мало времени, потому что они работают или у них есть дети."},{"sp":"A","de":"Stimmt. Jeder könnte helfen, aber in unterschiedlichem Maße.","ru":"Верно. Каждый мог бы помогать, но в разной степени."},{"sp":"B","de":"Zusammenfassend sollte jeder die Chance haben, sich zu engagieren, aber ohne Zwang.","ru":"Подводя итог, у каждого должна быть возможность заниматься волонтёрством, но без принуждения."}]},{"chapter":"Sprechen B1 · Kapitel 11 «In der Stadt»","title":"11.1 «Meine ideale Stadt zum Leben» · Teil 1 (Präsentation)","part":"Teil 1 · Präsentation","lines":[{"sp":"","de":"Guten Tag! Heute möchte ich beschreiben, wie meine ideale Stadt zum Leben aussehen würde.","ru":"Добрый день! Сегодня я хочу описать, как выглядел бы мой идеальный город для жизни."},{"sp":"","de":"Meine ideale Stadt wäre nicht zu groß und nicht zu klein.","ru":"Мой идеальный город был бы не слишком большим и не слишком маленьким."},{"sp":"","de":"Sie hätte viele grüne Parks, in denen man sich erholen kann.","ru":"В нём было бы много зелёных парков, где можно отдохнуть."},{"sp":"","de":"Wichtig wäre für mich ein guter öffentlicher Verkehr.","ru":"Для меня был бы важен хороший общественный транспорт."},{"sp":"","de":"Ich möchte eine Stadt, in der man leicht mit Bus und Bahn fahren kann, ohne Auto.","ru":"Я хочу город, в котором легко ездить на автобусе и поезде без машины."},{"sp":"","de":"Außerdem sollte es viele Cafés, Kulturangebote und sichere Fahrradwege geben.","ru":"Кроме того, там должно быть много кафе, культурных мероприятий и безопасных велодорожек."},{"sp":"","de":"Eine ideale Stadt sollte praktisch und freundlich sein.","ru":"Идеальный город должен быть удобным и дружелюбным."},{"sp":"","de":"Zusammenfassend wäre meine ideale Stadt grün, gut organisiert und menschenfreundlich. Vielen Dank!","ru":"Подводя итог, мой идеальный город был бы зелёным, хорошо организованным и удобным для людей. Спасибо!"}]},{"chapter":"Sprechen B1 · Kapitel 11 «In der Stadt»","title":"11.2 «Auto oder öffentliche Verkehrsmittel?» · Teil 2 (Diskussion)","part":"Teil 2 · Diskussion","lines":[{"sp":"A","de":"Was ist deiner Meinung nach besser für die Stadt: das Auto oder öffentliche Verkehrsmittel?","ru":"Как ты думаешь, что лучше для города: машина или общественный транспорт?"},{"sp":"B","de":"Ich finde öffentliche Verkehrsmittel besser. Sie sind umweltfreundlicher.","ru":"Я считаю, что общественный транспорт лучше. Он экологичнее."},{"sp":"A","de":"Grundsätzlich stimme ich dir zu. Aber das Auto ist manchmal praktischer.","ru":"В целом я с тобой согласен/согласна. Но машина иногда удобнее."},{"sp":"B","de":"Einerseits ist das Auto flexibler, andererseits verursacht es mehr Lärm und Luftverschmutzung.","ru":"С одной стороны, машина гибче, с другой стороны, она создаёт больше шума и загрязнения воздуха."},{"sp":"A","de":"Ein Vorteil des Autos ist, dass man auch am Abend oder auf dem Land leichter unterwegs ist.","ru":"Плюс машины в том, что вечером или за городом проще передвигаться."},{"sp":"B","de":"In der Stadt sind gute Bus- und Bahnverbindungen oft schneller als das Auto.","ru":"В городе хорошие автобусные и железнодорожные маршруты часто быстрее машины."},{"sp":"A","de":"Vielleicht sollte die Stadt den öffentlichen Verkehr günstiger und besser machen.","ru":"Возможно, городу стоит сделать общественный транспорт дешевле и лучше."},{"sp":"B","de":"Zusammenfassend sind öffentliche Verkehrsmittel für die Stadt die bessere Wahl.","ru":"Подводя итог, общественный транспорт — лучший выбор для города."}]},{"chapter":"Sprechen B1 · Kapitel 12 «Geld und Finanzen»","title":"12.1 «Wie ich mit meinem Geld umgehe» · Teil 1 (Präsentation)","part":"Teil 1 · Präsentation","lines":[{"sp":"","de":"Guten Tag! Heute möchte ich darüber sprechen, wie ich mit meinem Geld umgehe.","ru":"Добрый день! Сегодня я хочу рассказать о том, как я обращаюсь со своими деньгами."},{"sp":"","de":"Ich versuche, mein Geld gut zu planen.","ru":"Я стараюсь хорошо планировать свой бюджет."},{"sp":"","de":"Jeden Monat schreibe ich auf, wie viel ich für Miete, Essen und andere Dinge ausgebe.","ru":"Каждый месяц я записываю, сколько трачу на аренду, еду и другие вещи."},{"sp":"","de":"Wenn ich etwas kaufen möchte, überlege ich zuerst, ob ich es wirklich brauche.","ru":"Когда я хочу что-то купить, я сначала думаю, действительно ли мне это нужно."},{"sp":"","de":"Ich spare auch etwas Geld, um für Notfälle vorbereitet zu sein.","ru":"Я также откладываю немного денег на непредвиденные случаи."},{"sp":"","de":"Natürlich gebe ich auch Geld für schöne Dinge aus, zum Beispiel für einen Ausflug mit Freunden.","ru":"Конечно, я трачу деньги и на приятные вещи, например на поездку с друзьями."},{"sp":"","de":"Zusammenfassend versuche ich, einen guten Kompromiss zwischen Sparen und Ausgeben zu finden. Vielen Dank!","ru":"Подводя итог, я стараюсь найти хороший компромисс между сбережениями и тратами. Спасибо!"}]},{"chapter":"Sprechen B1 · Kapitel 12 «Geld und Finanzen»","title":"12.2 «Sollte man Geld sparen oder das Leben genießen?» · Teil 2 (Diskussion)","part":"Teil 2 · Diskussion","lines":[{"sp":"A","de":"Was denkst du: Sollte man lieber Geld sparen oder das Leben genießen?","ru":"Как ты думаешь: лучше копить деньги или наслаждаться жизнью?"},{"sp":"B","de":"Ich finde, man sollte beides machen. Sparen ist wichtig, aber man lebt nur einmal.","ru":"Я думаю, нужно делать и то, и другое. Копить важно, но живём мы один раз."},{"sp":"A","de":"Da stimme ich dir zu. Wenn man nur spart, hat man keinen Spaß im Leben.","ru":"Я с тобой согласен/согласна. Если только копить, в жизни не будет радости."},{"sp":"B","de":"Aber wenn man alles sofort ausgibt, hat man später Probleme.","ru":"Но если тратить всё сразу, позже будут проблемы."},{"sp":"A","de":"Zwar ist es schön, das Leben zu genießen, aber man sollte auch an die Zukunft denken.","ru":"Хотя приятно наслаждаться жизнью, нужно думать и о будущем."},{"sp":"B","de":"Ich würde versuchen, jeden Monat einen kleinen Betrag zu sparen.","ru":"Я бы старался/старалась откладывать небольшую сумму каждый месяц."},{"sp":"A","de":"Das ist ein guter Plan. So hat man Sicherheit und auch Freude im Alltag.","ru":"Это хороший план. Так есть и безопасность, и радость в повседневной жизни."},{"sp":"B","de":"Zusammenfassend ist ein Gleichgewicht am besten: sparen und genießen.","ru":"Подводя итог, лучше всего баланс: копить и наслаждаться жизнью."}]}];
+const KEY_LEARNED = 'sprechen_b1_learned_v1';
+const KEY_VOICE = 'sprechen_b1_voice_v1';
+const KEY_RATE = 'sprechen_b1_rate_v1';
+const KEY_THEME = 'sprechen_b1_theme_v1';
+const KEY_LANG = 'sprechen_b1_lang_v1';
+
+let learned = new Set(JSON.parse(localStorage.getItem(KEY_LEARNED) || '[]'));
+let current = 0;
+let voices = [];
+let slowMode = false;
+let queueToken = 0;
+let searchTerm = '';
+let showUniversal = false;
+let showTemplates = false;
+const collapsedTBlocks = new Set();
+const collapsedUBlocks = new Set();
+let lang = localStorage.getItem(KEY_LANG) || 'de';
+
+const I18N = {
+  ru: {
+    subtitle: 'Goethe · Präsentation & Diskussion',
+    voice: 'Немецкий голос',
+    rate: 'Темп',
+    pause: 'Пауза',
+    repeat: 'Повтор',
+    stop: 'Остановить озвучку',
+    themeDark: 'Тёмная тема',
+    themeLight: 'Светлая тема',
+    search: 'Поиск темы…  ( / )',
+    totalLearned: 'Всего выучено',
+    chooseTopic: 'Выбери тему',
+    playAll: '🔊 Весь текст',
+    playTpl: '📐 Только шаблоны',
+    slowOff: '🐢 Медленный режим: выкл',
+    slowOn: '🐢 Медленный режим: вкл',
+    ruOff: 'RU Переводы: скрыты',
+    ruOn: 'RU Переводы: показаны',
+    reset: '↺ Сбросить прогресс',
+    resetConfirm: 'Сбросить прогресс для всех тем?',
+    hint: '🔊 — озвучка, 🐢 — медленно, ● / ▶ — записать и сравнить свой голос (если браузер разрешает микрофон), ✓ — отметить выученным. Прогресс сохраняется автоматически. / — поиск темы.',
+    learnedOf: (a,b) => `Выучено ${a} из ${b}`,
+    notFound: 'Ничего не найдено.',
+    noTranslation: 'Перевод пока не добавлен.',
+    universalBtn: '📌 Универсальные шаблоны',
+    universalSub: 'мнение · согласие · выводы…',
+    universalTitle: 'Универсальные шаблоны для экзамена',
+    universalPart: 'для любой темы',
+    universalIntro: 'Готовые фразы для частей 1 и 2: подставляй свою тему/аргумент. Подходят к любой теме.',
+    templatesBtn: '📐 Шаблоны презентации',
+    templatesSub: 'Teil 1: вступление → вывод',
+    templatesTitle: 'Шаблоны по частям презентации (Teil 1)',
+    templatesPart: 'презентация',
+    templatesIntro: 'Готовые фразы по структуре презентации: для каждой части — варианты и пример использования. Подставьте свою тему.',
+    expandAll: 'Развернуть все',
+    collapseAll: 'Свернуть все',
+    playBlock: 'Озвучить блок',
+    say: 'Озвучить',
+    slow: 'Медленно',
+    rec: 'Записать/перезаписать',
+    playRec: 'Прослушать запись',
+    translation: 'Показать/скрыть перевод',
+    learned: 'Выучено',
+    micDenied: 'Микрофон недоступен: ',
+    langBtn: 'DE',
+    langTitle: 'Переключить на немецкий интерфейс',
+    title: 'Sprechen B1 · тренажёр произношения',
+    rateTitle: 'Скорость озвучки',
+    pauseTitle: 'Пауза между фразами',
+    repeatTitle: 'Повтор каждой фразы'
+  },
+  de: {
+    subtitle: 'Goethe · Präsentation & Diskussion',
+    voice: 'Deutsche Stimme',
+    rate: 'Tempo',
+    pause: 'Pause',
+    repeat: 'Wiederh.',
+    stop: 'Sprachausgabe stoppen',
+    themeDark: 'Dunkles Design',
+    themeLight: 'Helles Design',
+    search: 'Thema suchen…  ( / )',
+    totalLearned: 'Insgesamt gelernt',
+    chooseTopic: 'Thema auswählen',
+    playAll: '🔊 Ganzer Text',
+    playTpl: '📐 Nur Redemittel',
+    slowOff: '🐢 Langsam: aus',
+    slowOn: '🐢 Langsam: an',
+    ruOff: 'RU Übersetzung: aus',
+    ruOn: 'RU Übersetzung: an',
+    reset: '↺ Fortschritt zurücksetzen',
+    resetConfirm: 'Fortschritt für alle Themen zurücksetzen?',
+    hint: '🔊 — vorlesen, 🐢 — langsam, ● / ▶ — eigene Stimme aufnehmen und vergleichen (falls Mikrofon erlaubt), ✓ — als gelernt markieren. Fortschritt wird automatisch gespeichert. / — Themensuche.',
+    learnedOf: (a,b) => `Gelernt ${a} von ${b}`,
+    notFound: 'Nichts gefunden.',
+    noTranslation: 'Übersetzung noch nicht vorhanden.',
+    universalBtn: '📌 Universelle Redemittel',
+    universalSub: 'Meinung · Zustimmung · Fazit…',
+    universalTitle: 'Universelle Redemittel für die Prüfung',
+    universalPart: 'für jedes Thema',
+    universalIntro: 'Fertige Formulierungen für Teil 1 und 2: einfach Thema/Argument einsetzen. Für jedes Thema geeignet.',
+    templatesBtn: '📐 Präsentations-Vorlagen',
+    templatesSub: 'Teil 1: Einstieg → Schluss',
+    templatesTitle: 'Vorlagen nach Teilen der Präsentation (Teil 1)',
+    templatesPart: 'Präsentation',
+    templatesIntro: 'Fertige Formulierungen nach Präsentationsstruktur: für jeden Teil Varianten und ein Anwendungsbeispiel. Setzen Sie Ihr Thema ein.',
+    expandAll: 'Alle aufklappen',
+    collapseAll: 'Alle zuklappen',
+    playBlock: 'Block vorlesen',
+    say: 'Vorlesen',
+    slow: 'Langsam',
+    rec: 'Aufnehmen/neu aufnehmen',
+    playRec: 'Aufnahme abspielen',
+    translation: 'Übersetzung ein-/ausblenden',
+    learned: 'Gelernt',
+    micDenied: 'Mikrofon nicht verfügbar: ',
+    langBtn: 'RU',
+    langTitle: 'Auf Russisch umschalten',
+    title: 'Sprechen B1 · Aussprache-Trainer',
+    rateTitle: 'Sprechgeschwindigkeit',
+    pauseTitle: 'Pause zwischen Sätzen',
+    repeatTitle: 'Jede Phrase wiederholen'
+  }
+};
+function t(key, ...args){ const v = I18N[lang][key]; return typeof v === 'function' ? v(...args) : v; }
+
+const UNIVERSAL_BLOCKS = [
+  { id:'meinung', title:'Мнение · Eigene Meinung äußern', hint:'Как вежливо выразить своё мнение (Teil 1/2).', items:[
+    {de:'Meiner Meinung nach ist das ein sehr wichtiges Thema.', ru:'По моему мнению, это очень важная тема.'},
+    {de:'Ich bin der Meinung, dass man dieses Problem ernst nehmen sollte.', ru:'Я считаю, что эту проблему следует воспринимать серьёзно.'},
+    {de:'Ich stehe auf dem Standpunkt, dass beide Seiten wichtig sind.', ru:'Я придерживаюсь точки зрения, что важны обе стороны.'},
+    {de:'Aus meiner Sicht gibt es dafür mehrere Gründe.', ru:'С моей точки зрения, для этого есть несколько причин.'},
+    {de:'Persönlich finde ich, dass ...', ru:'Лично я считаю, что ...', exDe:'Persönlich finde ich, dass regelmäßige Pausen beim Lernen sehr wichtig sind.', exRu:'Лично я считаю, что регулярные перерывы во время учёбы очень важны.'},
+    {de:'Ich persönlich habe die Erfahrung gemacht, dass ...', ru:'У меня лично был опыт, что ...', exDe:'Ich persönlich habe die Erfahrung gemacht, dass man mit einem klaren Plan viel Zeit spart.', exRu:'У меня лично был опыт, что с чётким планом экономишь много времени.'},
+    {de:'Wenn ich ehrlich bin, muss ich sagen, dass ...', ru:'Если честно, я должен(на) сказать, что ...', exDe:'Wenn ich ehrlich bin, muss ich sagen, dass ich anfangs auch skeptisch war.', exRu:'Если честно, я должен(на) сказать, что сначала я тоже был(а) настроен(а) скептически.'},
+    {de:'Ich bin davon überzeugt, dass ...', ru:'Я убеждён(а), что ...', exDe:'Ich bin davon überzeugt, dass Sprachenlernen neue Möglichkeiten eröffnet.', exRu:'Я убеждён(а), что изучение языков открывает новые возможности.'}
+  ]},
+  { id:'zustimmung', title:'Согласие · Zustimmung', hint:'Как согласиться и добавить свой аргумент.', items:[
+    {de:'Da stimme ich dir vollkommen zu.', ru:'Здесь я с тобой полностью согласен/согласна.'},
+    {de:'Das sehe ich genauso.', ru:'Я вижу это точно так же.'},
+    {de:'Da hast du recht, und ich würde noch hinzufügen, dass ...', ru:'В этом ты прав(а), и я бы ещё добавил(а), что ...', exDe:'Da hast du recht, und ich würde noch hinzufügen, dass auch die Familie dabei eine wichtige Rolle spielt.', exRu:'В этом ты прав(а), и я бы ещё добавил(а), что семья тоже играет в этом важную роль.'},
+    {de:'Dem kann ich nur zustimmen.', ru:'С этим я могу только согласиться.'},
+    {de:'Das ist ein guter Punkt.', ru:'Это хороший аргумент/момент.'},
+    {de:'Genau so denke ich auch.', ru:'Я тоже так думаю.'},
+    {de:'Das stimmt, besonders wenn man bedenkt, dass ...', ru:'Это верно, особенно если учесть, что ...', exDe:'Das stimmt, besonders wenn man bedenkt, dass viele Menschen heute sehr wenig Zeit haben.', exRu:'Это верно, особенно если учесть, что у многих людей сегодня очень мало времени.'}
+  ]},
+  { id:'widerspruch', title:'Несогласие · Widerspruch (вежливо)', hint:'Вежливое несогласие — важно для Teil 2.', items:[
+    {de:'Da sehe ich das etwas anders.', ru:'Здесь я вижу это немного иначе.'},
+    {de:'Ich verstehe deinen Punkt, aber ich bin anderer Meinung.', ru:'Я понимаю твою точку зрения, но я другого мнения.'},
+    {de:'Da muss ich dir leider widersprechen.', ru:'Тут я, к сожалению, должен(на) возразить.'},
+    {de:'Das stimmt zwar, aber man sollte auch bedenken, dass ...', ru:'Это правда, но следует также учесть, что ...', exDe:'Das stimmt zwar, aber man sollte auch bedenken, dass nicht alle Menschen die gleichen Bedingungen haben.', exRu:'Это правда, но следует также учесть, что не у всех людей одинаковые условия.'},
+    {de:'Ich sehe deinen Punkt, aber ich würde das anders formulieren.', ru:'Я понимаю твою мысль, но я бы сформулировал(а) это иначе.'},
+    {de:'Ich bin nicht ganz deiner Meinung, weil ...', ru:'Я не совсем с тобой согласен/согласна, потому что ...', exDe:'Ich bin nicht ganz deiner Meinung, weil es auch viele positive Beispiele gibt.', exRu:'Я не совсем с тобой согласен/согласна, потому что есть и много положительных примеров.'},
+    {de:'Einerseits hast du recht, andererseits ...', ru:'С одной стороны ты прав(а), с другой стороны ...', exDe:'Einerseits hast du recht, andererseits sollte man die Kosten nicht vergessen.', exRu:'С одной стороны ты прав(а), с другой стороны нельзя забывать о расходах.'}
+  ]},
+  { id:'beispiele', title:'Примеры и аргументы · Beispiele & Begründungen', hint:'Чтобы развить ответ и не замолчать.', items:[
+    {de:'Zum Beispiel ...', ru:'Например ...', exDe:'Zum Beispiel kann man im Alltag viel Zeit sparen, wenn man online einkauft.', exRu:'Например, в повседневной жизни можно сэкономить много времени, если делать покупки онлайн.'},
+    {de:'Ein gutes Beispiel dafür ist ...', ru:'Хороший пример этого — ...', exDe:'Ein gutes Beispiel dafür ist die Nutzung von Sprach-Apps beim Lernen.', exRu:'Хороший пример этого — использование языковых приложений при обучении.'},
+    {de:'Aus meiner eigenen Erfahrung kann ich sagen, dass ...', ru:'По своему опыту могу сказать, что ...', exDe:'Aus meiner eigenen Erfahrung kann ich sagen, dass Teamarbeit die Motivation erhöht.', exRu:'По своему опыту могу сказать, что работа в команде повышает мотивацию.'},
+    {de:'Das liegt daran, dass ...', ru:'Это связано с тем, что ...', exDe:'Das liegt daran, dass viele Menschen unter ständigem Stress stehen.', exRu:'Это связано с тем, что многие люди находятся под постоянным стрессом.'},
+    {de:'Ein wichtiger Grund dafür ist ...', ru:'Важная причина этого — ...', exDe:'Ein wichtiger Grund dafür ist der Mangel an Freizeit.', exRu:'Важная причина этого — нехватка свободного времени.'},
+    {de:'Man darf nicht vergessen, dass ...', ru:'Нельзя забывать, что ...', exDe:'Man darf nicht vergessen, dass jede Entscheidung Konsequenzen hat.', exRu:'Нельзя забывать, что каждое решение имеет последствия.'},
+    {de:'Dazu möchte ich noch sagen, dass ...', ru:'К этому я хотел(а) бы ещё добавить, что ...', exDe:'Dazu möchte ich noch sagen, dass dieser Punkt oft unterschätzt wird.', exRu:'К этому я хотел(а) бы ещё добавить, что этот пункт часто недооценивают.'},
+    {de:'Nicht zu vergessen ist auch, dass ...', ru:'Нельзя также забыть, что ...', exDe:'Nicht zu vergessen ist auch, dass die Unterstützung von Freunden sehr hilft.', exRu:'Нельзя также забыть, что поддержка друзей очень помогает.'}
+  ]},
+  { id:'struktur', title:'Структура речи · Struktur / Überleitung', hint:'Связки для Präsentation: вступление, переход, следующий пункт.', items:[
+    {de:'Ich möchte heute über das Thema ... sprechen.', ru:'Сегодня я хотел(а) бы поговорить на тему ...', exDe:'Ich möchte heute über das Thema „Work-Life-Balance“ sprechen.', exRu:'Сегодня я хотел(а) бы поговорить на тему «баланс работы и жизни».'},
+    {de:'Zunächst möchte ich kurz erklären, worum es geht.', ru:'Сначала я хотел(а) бы коротко объяснить, о чём речь.'},
+    {de:'Erstens ... Zweitens ... Drittens ...', ru:'Во-первых ... Во-вторых ... В-третьих ...', exDe:'Erstens spare ich Zeit, zweitens ist es bequemer und drittens habe ich mehr Auswahl.', exRu:'Во-первых, я экономлю время, во-вторых, это удобнее, и в-третьих, у меня больше выбора.'},
+    {de:'Ein weiterer wichtiger Punkt ist ...', ru:'Ещё один важный пункт — ...', exDe:'Ein weiterer wichtiger Punkt ist die Rolle der sozialen Medien.', exRu:'Ещё один важный пункт — роль социальных сетей.'},
+    {de:'Kommen wir nun zum nächsten Punkt.', ru:'Перейдём теперь к следующему пункту.'},
+    {de:'Besonders wichtig finde ich den Aspekt ...', ru:'Особенно важным я считаю аспект ...', exDe:'Besonders wichtig finde ich den Aspekt der persönlichen Freiheit.', exRu:'Особенно важным я считаю аспект личной свободы.'},
+    {de:'Auf der einen Seite ... auf der anderen Seite ...', ru:'С одной стороны ... с другой стороны ...', exDe:'Auf der einen Seite ist Online-Lernen flexibel, auf der anderen Seite fehlt der direkte Kontakt.', exRu:'С одной стороны, онлайн-обучение гибкое, с другой стороны, не хватает прямого контакта.'},
+    {de:'Abschließend möchte ich noch sagen, dass ...', ru:'В заключение я хотел(а) бы ещё сказать, что ...', exDe:'Abschließend möchte ich noch sagen, dass jeder selbst eine Lösung finden muss.', exRu:'В заключение я хотел(а) бы ещё сказать, что каждый должен сам найти решение.'}
+  ]},
+  { id:'kompromiss', title:'Компромисс и предложение · Kompromiss / Vorschlag', hint:'Для Diskussion: предложить решение.', items:[
+    {de:'Vielleicht wäre ein Kompromiss, dass ...', ru:'Возможно, компромиссом было бы ...', exDe:'Vielleicht wäre ein Kompromiss, dass man zwei Tage pro Woche im Homeoffice arbeitet.', exRu:'Возможно, компромиссом было бы работать из дома два дня в неделю.'},
+    {de:'Ich würde vorschlagen, dass ...', ru:'Я бы предложил(а), чтобы ...', exDe:'Ich würde vorschlagen, dass wir die Aufgaben fair verteilen.', exRu:'Я бы предложил(а), чтобы мы распределили задачи справедливо.'},
+    {de:'Wäre es nicht besser, wenn ...?', ru:'Разве не было бы лучше, если бы ...?', exDe:'Wäre es nicht besser, wenn wir zuerst über die Regeln sprechen würden?', exRu:'Разве не было бы лучше, если бы мы сначала поговорили о правилах?'},
+    {de:'Man könnte zum Beispiel ...', ru:'Можно было бы, например, ...', exDe:'Man könnte zum Beispiel feste Zeiten für die Handy-Nutzung vereinbaren.', exRu:'Можно было бы, например, договориться о фиксированном времени использования телефона.'},
+    {de:'Eine mögliche Lösung wäre ...', ru:'Возможным решением было бы ...', exDe:'Eine mögliche Lösung wäre, mehr öffentliche Verkehrsmittel anzubieten.', exRu:'Возможным решением было бы предложить больше общественного транспорта.'},
+    {de:'Am besten wäre es, wenn ...', ru:'Лучше всего было бы, если бы ...', exDe:'Am besten wäre es, wenn Eltern und Kinder offen miteinander sprechen würden.', exRu:'Лучше всего было бы, если бы родители и дети открыто говорили друг с другом.'},
+    {de:'Wir sollten einen Mittelweg finden.', ru:'Нам стоит найти средний путь.'}
+  ]},
+  { id:'nachfrage', title:'Вопросы и реакция · Nachfragen / Reagieren', hint:'Чтобы поддержать диалог и выиграть время.', items:[
+    {de:'Wie siehst du das?', ru:'Как ты это видишь?'},
+    {de:'Was meinst du dazu?', ru:'Что ты об этом думаешь?'},
+    {de:'Kannst du mir ein Beispiel nennen?', ru:'Можешь привести пример?'},
+    {de:'Warum bist du dieser Meinung?', ru:'Почему ты такого мнения?'},
+    {de:'Könntest du das genauer erklären?', ru:'Ты мог(ла) бы объяснить это точнее?'},
+    {de:'Das ist eine interessante Frage.', ru:'Это интересный вопрос.'},
+    {de:'Darüber habe ich noch nicht nachgedacht, aber ich denke ...', ru:'Об этом я ещё не думал(а), но думаю ...', exDe:'Darüber habe ich noch nicht nachgedacht, aber ich denke, dass beides wichtig ist.', exRu:'Об этом я ещё не думал(а), но думаю, что важно и то, и другое.'},
+    {de:'Wenn ich dich richtig verstanden habe, meinst du, dass ...', ru:'Если я тебя правильно понял(а), ты имеешь в виду, что ...', exDe:'Wenn ich dich richtig verstanden habe, meinst du, dass man zu Hause produktiver arbeiten kann.', exRu:'Если я тебя правильно понял(а), ты имеешь в виду, что дома можно работать продуктивнее.'}
+  ]},
+  { id:'konnektoren', title:'Связки и союзы · Konnektoren / Verbindungswörter', hint:'Слова-связки, чтобы речь звучала плавно и логично (B2).', items:[
+    {de:'Zunächst …, dann …, schließlich …', ru:'Сначала …, затем …, в конце …', exDe:'Zunächst habe ich mich informiert, dann habe ich mich beworben, schließlich habe ich den Job bekommen.', exRu:'Сначала я навёл(а) справки, затем подал(а) заявку, в конце я получил(а) эту работу.'},
+    {de:'Erstens …, zweitens …, außerdem …', ru:'Во-первых …, во-вторых …, кроме того …', exDe:'Erstens ist es gesund, zweitens macht es Spaß, außerdem lernt man neue Leute kennen.', exRu:'Во-первых, это полезно для здоровья, во-вторых, это весело, кроме того, знакомишься с новыми людьми.'},
+    {de:'Einerseits …, andererseits …', ru:'С одной стороны …, с другой стороны …', exDe:'Einerseits spart man Zeit, andererseits fehlt der persönliche Kontakt.', exRu:'С одной стороны, экономишь время, с другой стороны, не хватает личного контакта.'},
+    {de:'Sowohl … als auch …', ru:'Как …, так и … / и …, и …', exDe:'Das ist sowohl für die Schüler als auch für die Lehrer von Vorteil.', exRu:'Это полезно как для учеников, так и для учителей.'},
+    {de:'Zwar …, aber …', ru:'Хотя …, но … (уступка)', exDe:'Zwar ist das Auto bequem, aber es ist auch teuer.', exRu:'Хотя машина удобна, но она ещё и дорогая.'},
+    {de:'Nicht nur …, sondern auch …', ru:'Не только …, но и …', exDe:'Sport ist nicht nur gut für den Körper, sondern auch für die Psyche.', exRu:'Спорт полезен не только для тела, но и для психики.'},
+    {de:'Deshalb / Deshalb finde ich, dass …', ru:'Поэтому / Поэтому я считаю, что …', exDe:'Die Mieten sind hoch, deshalb finde ich, dass der Staat helfen sollte.', exRu:'Аренда высокая, поэтому я считаю, что государство должно помочь.'},
+    {de:'Deswegen / Aus diesem Grund …', ru:'По этой причине …', exDe:'Er hat viel gelernt, deswegen hat er die Prüfung bestanden.', exRu:'Он много учился, по этой причине он сдал экзамен.'},
+    {de:'Trotzdem …', ru:'Тем не менее / всё равно …', exDe:'Es regnet stark, trotzdem gehe ich spazieren.', exRu:'Идёт сильный дождь, тем не менее я иду гулять.'},
+    {de:'Außerdem … / Darüber hinaus …', ru:'Кроме того … / Более того …', exDe:'Außerdem sollte man nicht vergessen, genug zu schlafen.', exRu:'Кроме того, не стоит забывать о том, что нужно достаточно спать.'},
+    {de:'Im Gegensatz dazu …', ru:'В отличие от этого …', exDe:'Im Gegensatz dazu preferieren viele junge Leute das Leben in der Stadt.', exRu:'В отличие от этого многие молодые люди предпочитают жизнь в городе.'},
+    {de:'Allerdings …', ru:'Однако / правда …', exDe:'Das Angebot ist groß, allerdings sind die Preise oft hoch.', exRu:'Выбор большой, однако цены часто высокие.'},
+    {de:'Zum Beispiel … / beispielsweise …', ru:'Например …', exDe:'Man kann zum Beispiel jeden Tag 20 Minuten Deutsch hören.', exRu:'Можно, например, каждый день слушать немецкий по 20 минут.'},
+    {de:'Das bedeutet, dass …', ru:'Это значит, что …', exDe:'Das bedeutet, dass wir unsere Gewohnheiten ändern müssen.', exRu:'Это значит, что нам нужно изменить свои привычки.'},
+    {de:'Mit anderen Worten …', ru:'Другими словами …', exDe:'Mit anderen Worten, wir brauchen mehr Zeit für uns selbst.', exRu:'Другими словами, нам нужно больше времени для себя.'},
+    {de:'Was … betrifft, …', ru:'Что касается …, то …', exDe:'Was die Kosten betrifft, so sind sie relativ niedrig.', exRu:'Что касается расходов, то они относительно низкие.'},
+    {de:'Im Vergleich zu …', ru:'По сравнению с …', exDe:'Im Vergleich zu früher lernen wir heute viel digitaler.', exRu:'По сравнению с прежним сегодня мы учимся гораздо более цифрово.'},
+    {de:'Je …, desto …', ru:'Чем …, тем …', exDe:'Je mehr man übt, desto sicherer spricht man.', exRu:'Чем больше практикуешься, тем увереннее говоришь.'},
+    {de:'Falls … / Wenn …', ru:'Если … / В случае если …', exDe:'Falls ich Zeit habe, gehe ich am Abend zum Sport.', exRu:'Если у меня будет время, я пойду вечером на спорт.'},
+    {de:'Obwohl …', ru:'Хотя … (хотя придаточное)', exDe:'Obwohl es schwierig war, habe ich nicht aufgegeben.', exRu:'Хотя было сложно, я не сдался/не сдалась.'}
+  ]},
+  { id:'schluss', title:'Вывод · Schluss / Fazit', hint:'Закончить уверенно (Teil 1 и Teil 2).', items:[
+    {de:'Zusammenfassend kann man sagen, dass ...', ru:'Подводя итог, можно сказать, что ...', exDe:'Zusammenfassend kann man sagen, dass eine gute Planung sehr hilfreich ist.', exRu:'Подводя итог, можно сказать, что хорошее планирование очень помогает.'},
+    {de:'Alles in allem bin ich der Meinung, dass ...', ru:'В целом я считаю, что ...', exDe:'Alles in allem bin ich der Meinung, dass die Vorteile überwiegen.', exRu:'В целом я считаю, что преимущества перевешивают.'},
+    {de:'Abschließend möchte ich betonen, dass ...', ru:'В заключение хочу подчеркнуть, что ...', exDe:'Abschließend möchte ich betonen, dass dieses Thema uns alle betrifft.', exRu:'В заключение хочу подчеркнуть, что эта тема касается всех нас.'},
+    {de:'Zusammenfassend lässt sich sagen, dass ...', ru:'Подводя итог, можно сказать, что ...', exDe:'Zusammenfassend lässt sich sagen, dass jeder seinen eigenen Weg finden muss.', exRu:'Подводя итог, можно сказать, что каждый должен найти свой собственный путь.'},
+    {de:'Ich komme zu dem Schluss, dass ...', ru:'Я прихожу к выводу, что ...', exDe:'Ich komme zu dem Schluss, dass man beide Seiten berücksichtigen sollte.', exRu:'Я прихожу к выводу, что нужно учитывать обе стороны.'},
+    {de:'Für mich ist das Wichtigste, dass ...', ru:'Для меня самое важное то, что ...', exDe:'Für mich ist das Wichtigste, dass man ehrlich miteinander spricht.', exRu:'Для меня самое важное то, что люди честно разговаривают друг с другом.'},
+    {de:'Deshalb denke ich, dass wir ... sollten.', ru:'Поэтому я думаю, что нам следует ...', exDe:'Deshalb denke ich, dass wir mehr auf unsere Gesundheit achten sollten.', exRu:'Поэтому я думаю, что нам следует больше заботиться о своём здоровье.'},
+    {de:'Vielen Dank für Ihre Aufmerksamkeit.', ru:'Большое спасибо за ваше внимание.'},
+    {de:'Vielen Dank für das Gespräch!', ru:'Спасибо за разговор!'}
+  ]}
+];
+
+const TEMPLATE_BLOCKS = [
+  { id:'t-einstieg', title:'1. Begrüßung + Thema · Приветствие и тема', hint:'Начало презентации (Teil 1): поздороваться и назвать тему.', items:[
+    {de:'Guten Tag! Mein Name ist ... und ich möchte heute über das Thema „…“ sprechen.', ru:'Здравствуйте! Меня зовут ... и сегодня я хотел(а) бы поговорить на тему «…».', exDe:'Guten Tag! Mein Name ist Maria und ich möchte heute über das Thema „Work-Life-Balance“ sprechen.', exRu:'Здравствуйте! Меня зовут Мария, и сегодня я хотела бы поговорить на тему «баланс работы и жизни».'},
+    {de:'Ich freue mich, dass ich heute die Gelegenheit habe, über „…“ zu sprechen.', ru:'Я рад(а), что сегодня у меня есть возможность поговорить о «…».', exDe:'Ich freue mich, dass ich heute die Gelegenheit habe, über „Mehrsprachigkeit“ zu sprechen.', exRu:'Я рада, что сегодня у меня есть возможность поговорить о многоязычии.'},
+    {de:'In meiner Präsentation geht es um das Thema „…“.', ru:'В моей презентации речь пойдёт о теме «…».', exDe:'In meiner Präsentation geht es um das Thema „Online einkaufen“.', exRu:'В моей презентации речь пойдёт о теме «покупки онлайн».'},
+    {de:'Das Thema meiner Präsentation lautet: „…“.', ru:'Тема моей презентации: «…».', exDe:'Das Thema meiner Präsentation lautet: „Soll man gestohlene Kunstwerke zurückgeben?“', exRu:'Тема моей презентации: «Нужно ли возвращать украденные произведения искусства?».'}
+  ]},
+  { id:'t-wichtig', title:'2. Warum ist das Thema wichtig? · Почему тема важна', hint:'Объяснить актуальность и личную/общественную значимость.', items:[
+    {de:'Dieses Thema ist besonders aktuell, weil ...', ru:'Эта тема особенно актуальна, потому что ...', exDe:'Dieses Thema ist besonders aktuell, weil viele Menschen heute zwischen zwei Kulturen leben.', exRu:'Эта тема особенно актуальна, потому что многие люди сегодня живут между двумя культурами.'},
+    {de:'Das Thema betrifft viele Menschen, denn ...', ru:'Эта тема касается многих людей, так как ...', exDe:'Das Thema betrifft viele Menschen, denn fast jeder nutzt heutzutage das Internet zum Einkaufen.', exRu:'Эта тема касается многих людей, так как почти каждый сегодня пользуется интернетом для покупок.'},
+    {de:'Für mich persönlich ist dieses Thema wichtig, weil ...', ru:'Для меня лично эта тема важна, потому что ...', exDe:'Für mich persönlich ist dieses Thema wichtig, weil ich selbst im Ausland gearbeitet habe.', exRu:'Для меня лично эта тема важна, потому что я сам(а) работал(а) за границей.'},
+    {de:'In unserer Gesellschaft wird oft darüber diskutiert, ob/wie ...', ru:'В нашем обществе часто обсуждают, ... ли / как ...', exDe:'In unserer Gesellschaft wird oft darüber diskutiert, wie man Beruf und Familie besser verbinden kann.', exRu:'В нашем обществе часто обсуждают, как лучше совмещать работу и семью.'}
+  ]},
+  { id:'t-aspekt1', title:'3. Erster Aspekt · Первый аспект', hint:'Первый основной пункт (общество, факты, общая ситуация).', items:[
+    {de:'Ein wichtiger Aspekt ist, dass ...', ru:'Важный аспект состоит в том, что ...', exDe:'Ein wichtiger Aspekt ist, dass regelmäßiger Schlaf die Konzentration deutlich verbessert.', exRu:'Важный аспект состоит в том, что регулярный сон заметно улучшает концентрацию.'},
+    {de:'Zunächst möchte ich auf ... eingehen.', ru:'Сначала я хотел(а) бы остановиться на ...', exDe:'Zunächst möchte ich auf die Vorteile der Mehrsprachigkeit eingehen.', exRu:'Сначала я хотела бы остановиться на преимуществах многоязычия.'},
+    {de:'Erstens spielt ... eine große Rolle.', ru:'Во-первых, большую роль играет ...', exDe:'Erstens spielt die Unterstützung durch die Familie eine große Rolle.', exRu:'Во-первых, большую роль играет поддержка семьи.'},
+    {de:'Man sollte auch berücksichtigen, dass ...', ru:'Следует также учитывать, что ...', exDe:'Man sollte auch berücksichtigen, dass nicht jeder die gleichen Möglichkeiten hat.', exRu:'Следует также учитывать, что не у всех одинаковые возможности.'}
+  ]},
+  { id:'t-aspekt2', title:'4. Zweiter Aspekt / Beispiel · Второй аспект / пример', hint:'Второй пункт + пример или личный опыт.', items:[
+    {de:'Ein weiterer wichtiger Punkt ist ...', ru:'Ещё один важный пункт — ...', exDe:'Ein weiterer wichtiger Punkt ist der Einfluss von sozialen Medien auf junge Menschen.', exRu:'Ещё один важный пункт — влияние социальных сетей на молодых людей.'},
+    {de:'Ein gutes Beispiel dafür ist ...', ru:'Хороший пример этого — ...', exDe:'Ein gutes Beispiel dafür ist mein Freund, der dank seiner Sprachkenntnisse schnell eine Stelle gefunden hat.', exRu:'Хороший пример этого — мой друг, который благодаря знанию языков быстро нашёл работу.'},
+    {de:'Ich selbst habe die Erfahrung gemacht, dass ...', ru:'У меня самого/самой был опыт, что ...', exDe:'Ich selbst habe die Erfahrung gemacht, dass klare Absprachen Konflikte vermeiden können.', exRu:'У меня самого был опыт, что чёткие договорённости помогают избежать конфликтов.'},
+    {de:'Aus meiner eigenen Erfahrung kann ich sagen, dass ...', ru:'По своему опыту могу сказать, что ...', exDe:'Aus meiner eigenen Erfahrung kann ich sagen, dass kurze Pausen beim Lernen sehr hilfreich sind.', exRu:'По своему опыту могу сказать, что короткие перерывы во время учёбы очень полезны.'}
+  ]},
+  { id:'t-prokontra', title:'5. Pro und Kontra · За и против', hint:'Показать две стороны вопроса.', items:[
+    {de:'Einerseits ..., andererseits ...', ru:'С одной стороны ..., с другой стороны ...', exDe:'Einerseits ist Homeoffice sehr flexibel, andererseits kann man sich leicht isoliert fühlen.', exRu:'С одной стороны, удалённая работа очень гибкая, с другой стороны, можно легко почувствовать себя изолированным.'},
+    {de:'Auf der einen Seite ..., auf der anderen Seite ...', ru:'С одной стороны ..., с другой стороны ...', exDe:'Auf der einen Seite spart man Zeit, auf der anderen Seite fehlt der persönliche Kontakt.', exRu:'С одной стороны, экономишь время, с другой стороны, не хватает личного контакта.'},
+    {de:'Ein Vorteil ist, dass ..., ein Nachteil ist jedoch, dass ...', ru:'Преимущество в том, что ..., однако недостаток в том, что ...', exDe:'Ein Vorteil ist, dass man bequem von zu Hause bestellen kann, ein Nachteil ist jedoch, dass man die Ware nicht vorher prüfen kann.', exRu:'Преимущество в том, что можно удобно заказать из дома, однако недостаток в том, что товар нельзя заранее проверить.'},
+    {de:'Zwar ..., aber ...', ru:'Хотя ..., но ...', exDe:'Zwar ist das Leben in der Stadt spannend, aber es kann auch sehr stressig sein.', exRu:'Хотя жизнь в городе увлекательна, но она может быть и очень стрессовой.'}
+  ]},
+  { id:'t-fazit', title:'6. Fazit / eigene Meinung · Вывод / своё мнение', hint:'Подвести итог и чётко выразить свою позицию.', items:[
+    {de:'Zusammenfassend würde ich sagen, dass ...', ru:'Подводя итог, я бы сказал(а), что ...', exDe:'Zusammenfassend würde ich sagen, dass ein gutes Gleichgewicht zwischen Arbeit und Freizeit entscheidend ist.', exRu:'Подводя итог, я бы сказала, что хорошее равновесие между работой и свободным временем имеет решающее значение.'},
+    {de:'Alles in allem bin ich der Meinung, dass ...', ru:'В целом я считаю, что ...', exDe:'Alles in allem bin ich der Meinung, dass Mehrsprachigkeit mehr Chancen als Probleme bringt.', exRu:'В целом я считаю, что многоязычие даёт больше возможностей, чем проблем.'},
+    {de:'Meiner Meinung nach überwiegen die Vorteile, weil ...', ru:'По моему мнению, перевешивают преимущества, потому что ...', exDe:'Meiner Meinung nach überwiegen die Vorteile, weil man dadurch flexibler arbeiten kann.', exRu:'По моему мнению, перевешивают преимущества, потому что так можно работать более гибко.'},
+    {de:'Abschließend möchte ich betonen, dass ...', ru:'В заключение я хотел(а) бы подчеркнуть, что ...', exDe:'Abschließend möchte ich betonen, dass jeder selbst entscheiden muss, was für ihn am besten passt.', exRu:'В заключение я хотела бы подчеркнуть, что каждый должен сам решить, что ему подходит лучше всего.'}
+  ]},
+  { id:'t-abschluss', title:'7. Abschluss + Fragen · Завершение и вопросы', hint:'Закончить презентацию и передать слово.', items:[
+    {de:'Vielen Dank für Ihre Aufmerksamkeit!', ru:'Спасибо за ваше внимание!', exDe:'Vielen Dank für Ihre Aufmerksamkeit! Das war meine Präsentation.', exRu:'Спасибо за ваше внимание! Это была моя презентация.'},
+    {de:'Haben Sie noch Fragen?', ru:'У вас есть ещё вопросы?', exDe:'Vielen Dank fürs Zuhören. Haben Sie noch Fragen zu meinem Thema?', exRu:'Спасибо за внимание. Есть ли у вас ещё вопросы по моей теме?'},
+    {de:'Wenn Sie Fragen haben, beantworte ich sie gerne.', ru:'Если у вас есть вопросы, я с удовольствием на них отвечу.', exDe:'Das war alles von meiner Seite. Wenn Sie Fragen haben, beantworte ich sie gerne.', exRu:'Это всё с моей стороны. Если у вас есть вопросы, я с удовольствием на них отвечу.'},
+    {de:'Ich bin gespannt auf Ihre Meinung / Fragen.', ru:'Мне интересно ваше мнение / ваши вопросы.', exDe:'Ich bin gespannt auf Ihre Fragen und Ihre Meinung zu diesem Thema.', exRu:'Мне интересны ваши вопросы и ваше мнение по этой теме.'}
+  ]}
+];
+
+const TEMPLATE_I18N_DE = {
+  't-einstieg': { title:'1. Begrüßung + Thema', hint:'Beginn der Präsentation (Teil 1): begrüßen und Thema nennen.' },
+  't-wichtig': { title:'2. Warum ist das Thema wichtig?', hint:'Aktualität und persönliche/gesellschaftliche Bedeutung erklären.' },
+  't-aspekt1': { title:'3. Erster Aspekt', hint:'Erster Hauptpunkt (Gesellschaft, Fakten, allgemeine Situation).' },
+  't-aspekt2': { title:'4. Zweiter Aspekt / Beispiel', hint:'Zweiter Punkt plus Beispiel oder eigene Erfahrung.' },
+  't-prokontra': { title:'5. Pro und Kontra', hint:'Beide Seiten der Frage kurz zeigen.' },
+  't-fazit': { title:'6. Fazit / eigene Meinung', hint:'Ergebnis zusammenfassen und Position klar sagen.' },
+  't-abschluss': { title:'7. Abschluss + Fragen', hint:'Präsentation beenden und Wort übergeben.' }
+};
+
+const UNIVERSAL_I18N_DE = {
+  meinung: { title: 'Meinung · Eigene Meinung äußern', hint: 'Wie man höflich seine Meinung äußert (Teil 1/2).' },
+  zustimmung: { title: 'Zustimmung', hint: 'Wie man zustimmt und ein eigenes Argument ergänzt.' },
+  widerspruch: { title: 'Widerspruch (höflich)', hint: 'Höflich widersprechen – wichtig für Teil 2.' },
+  beispiele: { title: 'Beispiele & Begründungen', hint: 'Um die Antwort auszubauen und nicht ins Stocken zu geraten.' },
+  struktur: { title: 'Struktur / Überleitung', hint: 'Verbindungen für die Präsentation: Einstieg, Übergang, nächster Punkt.' },
+  kompromiss: { title: 'Kompromiss / Vorschlag', hint: 'Für die Diskussion: eine Lösung vorschlagen.' },
+  nachfrage: { title: 'Nachfragen / Reagieren', hint: 'Um den Dialog aufrechtzuerhalten und Zeit zu gewinnen.' },
+  konnektoren: { title: 'Konnektoren / Verbindungswörter', hint: 'Verbindungswörter für flüssiges und logisches Sprechen (B2).' },
+  schluss: { title: 'Schluss / Fazit', hint: 'Sicher abschließen (Teil 1 und Teil 2).' }
+};
+const recordings = new Map();
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lineId = (t, i) => t + ':' + i;
+
+function germanVoice(){
+  const sel = $('#voice').value;
+  const v = voices.find(x => x.name === sel);
+  if (v) return v;
+  return voices.find(x => x.lang && x.lang.toLowerCase().startsWith('de')) ||
+         voices.find(x => x.lang && x.lang.toLowerCase().startsWith('ru')) || voices[0] || null;
+}
+
+function speak(text, rateOverride){
+  return new Promise(resolve => {
+    if (!window.speechSynthesis || !text){ resolve(); return; }
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    const v = germanVoice();
+    if (v) u.voice = v;
+    u.lang = v && v.lang ? v.lang : 'de-DE';
+    u.rate = rateOverride != null ? rateOverride : (slowMode ? Math.max(0.5, parseFloat($('#rate').value) - 0.25) : parseFloat($('#rate').value));
+    u.onend = () => resolve();
+    u.onerror = () => resolve();
+    speechSynthesis.speak(u);
+  });
+}
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+async function playSequence(items, token){
+  for (const item of items){
+    if (token !== queueToken) return;
+    highlight(item.el);
+    const rep = Math.max(1, Math.min(3, parseInt($('#repeat').value) || 1));
+    for (let r = 0; r < rep; r++){
+      if (token !== queueToken) return;
+      await speak(item.text);
+      if (r < rep - 1) await sleep(400);
+    }
+    await sleep((parseFloat($('#pause').value) || 0) * 1000);
+  }
+  highlight(null);
+}
+
+function highlight(el){
+  document.querySelectorAll('.line.playing').forEach(x => x.classList.remove('playing'));
+  if (el) el.classList.add('playing');
+}
+
+function stopAll(){
+  queueToken++;
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  highlight(null);
+}
+
+function totals(){
+  let done = 0, all = 0;
+  TOPICS.forEach((t, i) => {
+    all += t.lines.length;
+    t.lines.forEach((_, j) => { if (learned.has(lineId(i, j))) done++; });
+  });
+  return {done, all};
+}
+
+const openChapters = new Set();
+const collapsedChapters = new Set();
+
+function renderTopics(){
+  const chapters = {};
+  TOPICS.forEach((t, i) => {
+    const hay = (t.chapter + ' ' + t.title).toLowerCase();
+    if (searchTerm && !hay.includes(searchTerm)) return;
+    (chapters[t.chapter] = chapters[t.chapter] || []).push([t, i]);
+  });
+  let html = '';
+  const entries = Object.entries(chapters);
+  const uTotal = UNIVERSAL_BLOCKS.reduce((n,b)=>n+b.items.length,0);
+  const tTotal = TEMPLATE_BLOCKS.reduce((n,b)=>n+b.items.length,0);
+  const uMatch = !searchTerm || 'универсальные шаблоны экзамен meinung zustimmung widerspruch beispiele struktur kompromiss schluss nachfragen konnektoren связки союзы мнение согласие несогласие выводы примеры аргументы компромисс вопросы реакция вступление итоги'.includes(searchTerm) || searchTerm.length < 2;
+  const tMatch = !searchTerm || 'презентация vorlagen шаблоны teil 1 begrüßung einleitung aspekt fazit abschluss beispiel pro kontra вступление вывод пример'.includes(searchTerm) || searchTerm.length < 2;
+  if (uMatch) {
+    html += '<div class="chapter universal"><button class="topic-btn' + (showUniversal ? ' active' : '') + '" id="btn-universal"><span class="row"><span>' + esc(t('universalBtn')) + '</span><span class="num">' + uTotal + '</span></span><span style="font-size:11px;color:var(--muted);font-weight:400">' + esc(t('universalSub')) + '</span></button></div>';
+  }
+  if (tMatch) {
+    html += '<div class="chapter universal"><button class="topic-btn' + (showTemplates ? ' active' : '') + '" id="btn-templates"><span class="row"><span>' + esc(t('templatesBtn')) + '</span><span class="num">' + tTotal + '</span></span><span style="font-size:11px;color:var(--muted);font-weight:400">' + esc(t('templatesSub')) + '</span></button></div>';
+  }
+  if (!entries.length && !uMatch && !tMatch) html = '<div class="empty">' + esc(t('notFound')) + '</div>';
+  for (const [chapter, list] of entries){
+    const isOpen = !!searchTerm || openChapters.has(chapter);
+    const doneCount = list.reduce((n, [t, i]) => n + t.lines.reduce((m, _, j) => m + (learned.has(lineId(i, j)) ? 1 : 0), 0), 0);
+    const totalCount = list.reduce((n, [t]) => n + t.lines.length, 0);
+    html += '<div class="chapter' + (isOpen ? ' open' : '') + '" data-chapter="' + esc(chapter) + '">' +
+      '<button class="chapter-head" data-chapter-toggle="' + esc(chapter) + '">' +
+        '<span class="chev">▸</span>' +
+        '<h3>' + esc(chapter) + '</h3>' +
+        '<span class="chapter-count">' + doneCount + '/' + totalCount + '</span>' +
+      '</button>' +
+      '<div class="chapter-topics">';
+    for (const [t, i] of list){
+      const total = t.lines.length;
+      const done = t.lines.reduce((n, _, j) => n + (learned.has(lineId(i, j)) ? 1 : 0), 0);
+      const pct = total ? Math.round(done / total * 100) : 0;
+      html += '<button class="topic-btn' + (i === current ? ' active' : '') + '" data-topic="' + i + '">' +
+        '<span class="row"><span>' + esc(t.title.replace(/^\d+\.\d+\s*/, '')) + '</span>' +
+        '<span class="num">' + (done ? done + '/' + total : total) + '</span></span>' +
+        '<span class="bar"><i style="width:' + pct + '%"></i></span></button>';
+    }
+    html += '</div></div>';
+  }
+  $('#topics').innerHTML = html;
+  document.querySelectorAll('.topic-btn[data-topic]').forEach(b => b.onclick = () => showTopic(+b.dataset.topic));
+  const ub = $('#btn-universal');
+  if (ub) ub.onclick = () => { showUniversal = true; showTemplates = false; stopAll(); renderTopics(); renderTopic(); window.scrollTo({top:0,behavior:'smooth'}); };
+  const tb = $('#btn-templates');
+  if (tb) tb.onclick = () => { showTemplates = true; showUniversal = false; stopAll(); renderTopics(); renderTopic(); window.scrollTo({top:0,behavior:'smooth'}); };
+  document.querySelectorAll('[data-chapter-toggle]').forEach(b => b.onclick = () => {
+    const name = b.getAttribute('data-chapter-toggle');
+    const chapterEl = b.closest('.chapter');
+    const isOpen = chapterEl.classList.contains('open');
+    if (isOpen) { openChapters.delete(name); collapsedChapters.add(name); }
+    else { openChapters.add(name); collapsedChapters.delete(name); }
+    renderTopics();
+  });
+  const {done, all} = totals();
+  $('#global-count').textContent = done + ' / ' + all;
+  $('#global-bar').style.width = all ? Math.round(done / all * 100) + '%' : '0';
+}
+
+function canRecord(){
+  return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+}
+
+function renderTopic(){
+  if (showUniversal) { renderUniversal(); return; }
+  if (showTemplates) { renderTemplates(); return; }
+  const topic = TOPICS[current];
+  if (!topic) return;
+  $('#play-tpl').style.display = '';
+  $('#play-all').style.display = '';
+  $('#t-title').textContent = topic.title;
+  $('#t-part').textContent = topic.part || '';
+  const done = topic.lines.reduce((n, _, j) => n + (learned.has(lineId(current, j)) ? 1 : 0), 0);
+  $('#t-progress').textContent = t('learnedOf', done, topic.lines.length);
+  const speakers = [...new Set(topic.lines.map(l => (l.sp || '').trim()).filter(Boolean))];
+  let html = '';
+  if (speakers.length > 1){
+    html += '<div class="dialog-legend">' +
+      speakers.map(sp => {
+        const color = sp === 'A' ? 'var(--spk-a)' : (sp === 'B' ? 'var(--spk-b)' : 'var(--muted)');
+        const bg = sp === 'A' ? 'var(--spk-a-bg)' : (sp === 'B' ? 'var(--spk-b-bg)' : 'var(--panel-2)');
+        return '<span><i style="background:' + color + '; box-shadow:0 0 0 3px ' + bg + '"></i><strong>Sprecher ' + esc(sp) + '</strong></span>';
+      }).join('') +
+      '</div>';
+  }
+  topic.lines.forEach((l, j) => {
+    const id = lineId(current, j);
+    const isLearned = learned.has(id);
+    const rec = recordings.has(id);
+    const sp = (l.sp || '').trim();
+    const spCls = sp === 'A' ? ' spk-a' : (sp === 'B' ? ' spk-b' : (sp ? ' spk-x' : ''));
+    const spHtml = sp ? '<span class="spk-badge" title="Sprecher ' + esc(sp) + '">' + esc(sp) + '</span>' : '';
+    const ru = (l.ru || '').trim();
+    html += '<div class="line' + (isLearned ? ' learned' : '') + spCls + (ru ? '' : ' no-ru') + '" data-line="' + j + '">' +
+      '<div class="spk">' + spHtml + '</div>' +
+      '<div class="txt">' + esc(l.de) +
+        '<div class="tr">' + (ru ? esc(ru) : '<span style="opacity:.7">' + esc(t('noTranslation')) + '</span>') + '</div>' +
+      '</div>' +
+      '<div class="btns">' +
+        '<button data-act="say" title="' + esc(t('say')) + '" aria-label="' + esc(t('say')) + '">🔊</button>' +
+        '<button data-act="slow" title="' + esc(t('slow')) + '" aria-label="' + esc(t('slow')) + '">🐢</button>' +
+        (canRecord() ? '<button data-act="rec" class="' + (rec ? 'on' : '') + '" title="' + esc(t('rec')) + '" aria-label="' + esc(t('rec')) + '">●</button>' +
+                       '<button data-act="play" title="' + esc(t('playRec')) + '" aria-label="' + esc(t('playRec')) + '"' + (rec ? '' : ' disabled') + '>▶</button>' : '') +
+        '<button data-act="ru" title="' + esc(t('translation')) + '" aria-label="RU">RU</button>' +
+        '<button data-act="learned" class="' + (isLearned ? 'on' : '') + '" title="' + esc(t('learned')) + '" aria-label="' + esc(t('learned')) + '">✓</button>' +
+      '</div></div>';
+  });
+  $('#lines').innerHTML = html;
+  bindLines(topic);
+}
+
+function renderUniversal(){
+  $('#t-title').textContent = t('universalTitle');
+  $('#t-part').textContent = t('universalPart');
+  $('#play-tpl').style.display = 'none';
+  $('#play-all').style.display = 'none';
+  const total = UNIVERSAL_BLOCKS.reduce((n,b)=>n+b.items.length,0);
+  const done = UNIVERSAL_BLOCKS.reduce((n,b)=>n + b.items.reduce((m,_,j)=>m + (learned.has('u:'+b.id+':'+j)?1:0),0),0);
+  $('#t-progress').textContent = t('learnedOf', done, total);
+  let html = '<div class="u-toolbar"><div style="color:var(--muted);font-size:13px">' + esc(t('universalIntro')) + '</div>' +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap"><button id="u-expand-all" class="ghost">' + esc(t('expandAll')) + '</button><button id="u-collapse-all" class="ghost">' + esc(t('collapseAll')) + '</button></div></div>';
+  UNIVERSAL_BLOCKS.forEach(block => {
+    const isOpen = !collapsedUBlocks.has(block.id);
+    const bDone = block.items.reduce((m,_,j)=>m + (learned.has('u:'+block.id+':'+j)?1:0),0);
+    html += '<div class="u-block' + (isOpen ? ' open' : '') + '" data-ub="' + esc(block.id) + '">';
+    html += '<div class="u-head">' +
+      '<button class="u-toggle" data-u-toggle="' + esc(block.id) + '">' +
+        '<span class="chev">▸</span>' +
+        '<div class="u-head-text"><div class="u-title">' + esc((lang === 'de' && UNIVERSAL_I18N_DE[block.id] ? UNIVERSAL_I18N_DE[block.id].title : '' ) || block.title) + ' <span class="u-count">' + bDone + '/' + block.items.length + '</span></div>' +
+        '<div class="u-hint">' + esc((lang === 'de' && UNIVERSAL_I18N_DE[block.id] ? UNIVERSAL_I18N_DE[block.id].hint : '' ) || block.hint) + '</div></div>' +
+      '</button>' +
+      '<button class="u-play" data-play-block="' + esc(block.id) + '" title="' + esc(t('playBlock')) + '">🔊</button></div>';
+    html += '<div class="u-body">';
+    block.items.forEach((l, j) => {
+      const id = 'u:' + block.id + ':' + j;
+      const isLearned = learned.has(id);
+      const rec = recordings.has(id);
+      const ru = (l.ru || '').trim();
+      const exDe = (l.exDe || '').trim();
+      const exRu = (l.exRu || '').trim();
+      html += '<div class="line' + (isLearned ? ' learned' : '') + (ru ? '' : ' no-ru') + '" data-uline="' + esc(block.id) + '" data-line="' + j + '">' +
+        '<div class="spk"></div>' +
+        '<div class="txt">' + esc(l.de) +
+          '<div class="tr">' + (ru ? esc(ru) : '') + '</div>' +
+          (exDe ? '<div class="ex" style="margin-top:8px;padding:7px 9px;border-left:3px solid var(--accent,#3b82f6);background:rgba(59,130,246,.06);border-radius:6px;font-size:12.5px;color:var(--muted)"><div><span style="font-weight:700;color:var(--accent,#3b82f6)">' + esc(lang==='de'?'Beispiel:':'Пример:') + '</span> <span style="color:var(--text)">' + esc(exDe) + '</span></div>' + (exRu ? '<div class="tr" style="margin-top:4px">' + esc(exRu) + '</div>' : '') + '</div>' : '') +
+        '</div>' +
+        '<div class="btns">' +
+          '<button data-act="say" title="' + esc(t('say')) + '" aria-label="' + esc(t('say')) + '">🔊</button>' +
+          '<button data-act="slow" title="' + esc(t('slow')) + '" aria-label="' + esc(t('slow')) + '">🐢</button>' +
+          (canRecord() ? '<button data-act="rec" class="' + (rec ? 'on' : '') + '" title="' + esc(t('rec')) + '" aria-label="' + esc(t('rec')) + '">●</button>' +
+                         '<button data-act="play" title="' + esc(t('playRec')) + '" aria-label="' + esc(t('playRec')) + '"' + (rec ? '' : ' disabled') + '>▶</button>' : '') +
+          '<button data-act="ru" title="' + esc(t('translation')) + '" aria-label="RU">RU</button>' +
+          '<button data-act="learned" class="' + (isLearned ? 'on' : '') + '" title="' + esc(t('learned')) + '" aria-label="' + esc(t('learned')) + '">✓</button>' +
+        '</div></div>';
+    });
+    html += '</div></div>';
+  });
+  $('#lines').innerHTML = html;
+  bindUniversalLines();
+}
+
+function bindUniversalLines(){
+  const expandAll = $('#u-expand-all');
+  const collapseAll = $('#u-collapse-all');
+  if (expandAll) expandAll.onclick = () => { collapsedUBlocks.clear(); renderTopic(); };
+  if (collapseAll) collapseAll.onclick = () => { UNIVERSAL_BLOCKS.forEach(b=>collapsedUBlocks.add(b.id)); renderTopic(); };
+  document.querySelectorAll('[data-u-toggle]').forEach(btn => {
+    btn.onclick = () => {
+      const id = btn.getAttribute('data-u-toggle');
+      if (collapsedUBlocks.has(id)) collapsedUBlocks.delete(id); else collapsedUBlocks.add(id);
+      renderTopic();
+    };
+  });
+  document.querySelectorAll('[data-play-block]').forEach(btn => {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      stopAll();
+      const bid = btn.getAttribute('data-play-block');
+      const block = UNIVERSAL_BLOCKS.find(b=>b.id===bid);
+      if(!block) return;
+      if (collapsedUBlocks.has(bid)) { collapsedUBlocks.delete(bid); renderTopic(); }
+      const token = ++queueToken;
+      const items = block.items.map((l,j)=>({ text:l.de, el: document.querySelector('.line[data-uline="'+bid+'"][data-line="'+j+'"]') }));
+      playSequence(items, token);
+    };
+  });
+  document.querySelectorAll('#lines .line[data-uline]').forEach(el => {
+    const bid = el.getAttribute('data-uline');
+    const j = +el.dataset.line;
+    const block = UNIVERSAL_BLOCKS.find(b=>b.id===bid);
+    if(!block) return;
+    const line = block.items[j];
+    const id = 'u:' + bid + ':' + j;
+    el.querySelectorAll('button').forEach(b => {
+      const act = b.dataset.act;
+      b.onclick = async e => {
+        e.stopPropagation();
+        if (act === 'say' || act === 'slow'){
+          stopAll();
+          await speak(line.de, act === 'slow' ? 0.55 : null);
+        } else if (act === 'learned'){
+          if (learned.has(id)) learned.delete(id); else learned.add(id);
+          localStorage.setItem(KEY_LEARNED, JSON.stringify([...learned]));
+          renderTopic(); renderTopics();
+        } else if (act === 'ru'){
+          el.classList.toggle('show-ru');
+          b.classList.toggle('on', el.classList.contains('show-ru'));
+        } else if (act === 'rec'){
+          await recordLine(id, b);
+        } else if (act === 'play'){
+          const blob = recordings.get(id);
+          if (blob){ new Audio(URL.createObjectURL(blob)).play(); }
+        }
+      };
+    });
+  });
+}
+
+function renderTemplates(){
+  $('#t-title').textContent = t('templatesTitle');
+  $('#t-part').textContent = t('templatesPart');
+  $('#play-tpl').style.display = 'none';
+  $('#play-all').style.display = 'none';
+  const total = TEMPLATE_BLOCKS.reduce((n,b)=>n+b.items.length,0);
+  const done = TEMPLATE_BLOCKS.reduce((n,b)=>n + b.items.reduce((m,_,j)=>m + (learned.has('tpl:'+b.id+':'+j)?1:0),0),0);
+  $('#t-progress').textContent = t('learnedOf', done, total);
+  let html = '<div class="u-toolbar"><div style="color:var(--muted);font-size:13px">' + esc(t('templatesIntro')) + '</div>' +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap"><button id="tpl-expand-all" class="ghost">' + esc(t('expandAll')) + '</button><button id="tpl-collapse-all" class="ghost">' + esc(t('collapseAll')) + '</button></div></div>';
+  TEMPLATE_BLOCKS.forEach(block => {
+    const isOpen = !collapsedTBlocks.has(block.id);
+    const bDone = block.items.reduce((m,_,j)=>m + (learned.has('tpl:'+block.id+':'+j)?1:0),0);
+    const tde = TEMPLATE_I18N_DE[block.id] || {};
+    const title = (lang === 'de' ? (tde.title || block.title) : block.title);
+    const hint = (lang === 'de' ? (tde.hint || block.hint) : block.hint);
+    html += '<div class="u-block' + (isOpen ? ' open' : '') + '" data-tb="' + esc(block.id) + '">';
+    html += '<div class="u-head">' +
+      '<button class="u-toggle" data-t-toggle="' + esc(block.id) + '">' +
+        '<span class="chev">▸</span>' +
+        '<div class="u-head-text"><div class="u-title">' + esc(title) + ' <span class="u-count">' + bDone + '/' + block.items.length + '</span></div>' +
+        '<div class="u-hint">' + esc(hint) + '</div></div>' +
+      '</button>' +
+      '<button class="u-play" data-play-tblock="' + esc(block.id) + '" title="' + esc(t('playBlock')) + '">🔊</button></div>';
+    html += '<div class="u-body">';
+    block.items.forEach((l, j) => {
+      const id = 'tpl:' + block.id + ':' + j;
+      const isLearned = learned.has(id);
+      const rec = recordings.has(id);
+      const ru = (l.ru || '').trim();
+      const exDe = (l.exDe || '').trim();
+      const exRu = (l.exRu || '').trim();
+      html += '<div class="line' + (isLearned ? ' learned' : '') + (ru ? '' : ' no-ru') + '" data-tline="' + esc(block.id) + '" data-line="' + j + '">' +
+        '<div class="spk"></div>' +
+        '<div class="txt">' + esc(l.de) +
+          '<div class="tr">' + (ru ? esc(ru) : '') + '</div>' +
+          (exDe ? '<div class="ex" style="margin-top:8px;padding:7px 9px;border-left:3px solid var(--accent,#3b82f6);background:rgba(59,130,246,.06);border-radius:6px;font-size:12.5px;color:var(--muted)"><div><span style="font-weight:700;color:var(--accent,#3b82f6)">' + esc(lang==='de'?'Beispiel:':'Пример:') + '</span> <span style="color:var(--text)">' + esc(exDe) + '</span></div>' + (exRu ? '<div class="tr" style="margin-top:4px">' + esc(exRu) + '</div>' : '') + '</div>' : '') +
+        '</div>' +
+        '<div class="btns">' +
+          '<button data-act="say" title="' + esc(t('say')) + '" aria-label="' + esc(t('say')) + '">🔊</button>' +
+          '<button data-act="slow" title="' + esc(t('slow')) + '" aria-label="' + esc(t('slow')) + '">🐢</button>' +
+          (canRecord() ? '<button data-act="rec" class="' + (rec ? 'on' : '') + '" title="' + esc(t('rec')) + '" aria-label="' + esc(t('rec')) + '">●</button>' +
+                         '<button data-act="play" title="' + esc(t('playRec')) + '" aria-label="' + esc(t('playRec')) + '"' + (rec ? '' : ' disabled') + '>▶</button>' : '') +
+          '<button data-act="ru" title="' + esc(t('translation')) + '" aria-label="RU">RU</button>' +
+          '<button data-act="learned" class="' + (isLearned ? 'on' : '') + '" title="' + esc(t('learned')) + '" aria-label="' + esc(t('learned')) + '">✓</button>' +
+        '</div></div>';
+    });
+    html += '</div></div>';
+  });
+  $('#lines').innerHTML = html;
+  bindTemplateLines();
+}
+
+function bindTemplateLines(){
+  const expandAll = $('#tpl-expand-all');
+  const collapseAll = $('#tpl-collapse-all');
+  if (expandAll) expandAll.onclick = () => { collapsedTBlocks.clear(); renderTopic(); };
+  if (collapseAll) collapseAll.onclick = () => { TEMPLATE_BLOCKS.forEach(b=>collapsedTBlocks.add(b.id)); renderTopic(); };
+  document.querySelectorAll('[data-t-toggle]').forEach(btn => {
+    btn.onclick = () => {
+      const id = btn.getAttribute('data-t-toggle');
+      if (collapsedTBlocks.has(id)) collapsedTBlocks.delete(id); else collapsedTBlocks.add(id);
+      renderTopic();
+    };
+  });
+  document.querySelectorAll('[data-play-tblock]').forEach(btn => {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      stopAll();
+      const bid = btn.getAttribute('data-play-tblock');
+      const block = TEMPLATE_BLOCKS.find(b=>b.id===bid);
+      if(!block) return;
+      if (collapsedTBlocks.has(bid)) { collapsedTBlocks.delete(bid); renderTopic(); }
+      const token = ++queueToken;
+      const items = block.items.map((l,j)=>({ text:l.de, el: document.querySelector('.line[data-tline="'+bid+'"][data-line="'+j+'"]') }));
+      playSequence(items, token);
+    };
+  });
+  document.querySelectorAll('#lines .line[data-tline]').forEach(el => {
+    const bid = el.getAttribute('data-tline');
+    const j = +el.dataset.line;
+    const block = TEMPLATE_BLOCKS.find(b=>b.id===bid);
+    if(!block) return;
+    const line = block.items[j];
+    const id = 'tpl:' + bid + ':' + j;
+    el.querySelectorAll('button').forEach(b => {
+      const act = b.dataset.act;
+      b.onclick = async e => {
+        e.stopPropagation();
+        if (act === 'say' || act === 'slow'){
+          stopAll();
+          await speak(line.de, act === 'slow' ? 0.55 : null);
+        } else if (act === 'learned'){
+          if (learned.has(id)) learned.delete(id); else learned.add(id);
+          localStorage.setItem(KEY_LEARNED, JSON.stringify([...learned]));
+          renderTopic(); renderTopics();
+        } else if (act === 'ru'){
+          el.classList.toggle('show-ru');
+          b.classList.toggle('on', el.classList.contains('show-ru'));
+        } else if (act === 'rec'){
+          await recordLine(id, b);
+        } else if (act === 'play'){
+          playRecording(id);
+        }
+      };
+    });
+  });
+}
+
+function bindLines(topic){
+  document.querySelectorAll('#lines .line').forEach(el => {
+    const j = +el.dataset.line;
+    const line = topic.lines[j];
+    const id = lineId(current, j);
+    el.querySelectorAll('button').forEach(b => {
+      const act = b.dataset.act;
+      b.onclick = async e => {
+        e.stopPropagation();
+        if (act === 'say' || act === 'slow'){
+          stopAll();
+          await speak(line.de, act === 'slow' ? 0.55 : null);
+        } else if (act === 'learned'){
+          if (learned.has(id)) learned.delete(id); else learned.add(id);
+          localStorage.setItem(KEY_LEARNED, JSON.stringify([...learned]));
+          renderTopic(); renderTopics();
+        } else if (act === 'ru'){
+          el.classList.toggle('show-ru');
+          b.classList.toggle('on', el.classList.contains('show-ru'));
+        } else if (act === 'rec'){
+          await recordLine(id, b);
+        } else if (act === 'play'){
+          const blob = recordings.get(id);
+          if (blob){ new Audio(URL.createObjectURL(blob)).play(); }
+        }
+      };
+    });
+  });
+}
+
+async function recordLine(id, btn){
+  try{
+    if (btn.classList.contains('recording')){
+      btn._recorder && btn._recorder.state !== 'inactive' && btn._recorder.stop();
+      btn.classList.remove('recording');
+      btn.textContent = '●';
+      return;
+    }
+    const stream = await navigator.mediaDevices.getUserMedia({audio: true});
+    const rec = new MediaRecorder(stream);
+    const chunks = [];
+    rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+    rec.onstop = () => {
+      stream.getTracks().forEach(t => t.stop());
+      recordings.set(id, new Blob(chunks, {type: rec.mimeType || 'audio/webm'}));
+      renderTopic();
+    };
+    rec.start();
+    btn._recorder = rec;
+    btn.classList.add('recording');
+    btn.textContent = '⏹';
+    setTimeout(() => { if (rec.state !== 'inactive') rec.stop(); }, 15000);
+  } catch(err){
+    alert(t('micDenied') + err.message);
+  }
+}
+
+function showTopic(i){
+  stopAll();
+  showUniversal = false;
+  showTemplates = false;
+  current = i;
+  renderTopics();
+  renderTopic();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function loadVoices(){
+  voices = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+  const sel = $('#voice');
+  const saved = localStorage.getItem(KEY_VOICE);
+  sel.innerHTML = voices.map(v => '<option value="' + esc(v.name) + '">' + esc(v.name + ' (' + v.lang + ')') + '</option>').join('');
+  const de = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('de'));
+  if (saved && voices.some(v => v.name === saved)) sel.value = saved;
+  else if (de) sel.value = de.name;
+  sel.onchange = () => localStorage.setItem(KEY_VOICE, sel.value);
+}
+
+function applyTheme(theme, save){
+  document.documentElement.dataset.theme = theme;
+  if (save !== false) localStorage.setItem(KEY_THEME, theme);
+  const btn = $('#theme');
+  btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+  btn.title = theme === 'dark' ? t('themeLight') : t('themeDark');
+}
+
+function applyLang(){
+  document.documentElement.lang = lang === 'de' ? 'de' : 'ru';
+  document.title = t('title');
+  $('#brand-sub').textContent = t('subtitle');
+  $('#lbl-voice').title = t('voice');
+  $('#lbl-rate').title = t('rateTitle');
+  $('#lbl-rate-t').textContent = t('rate');
+  $('#lbl-pause').title = t('pauseTitle');
+  $('#lbl-pause-t').textContent = t('pause');
+  $('#lbl-pause-s').textContent = lang==='de'?'s':'c';
+  $('#lbl-repeat').title = t('repeatTitle');
+  $('#lbl-repeat-t').textContent = t('repeat');
+  $('#stop').title = t('stop');
+  $('#lang').textContent = t('langBtn');
+  $('#lang').title = t('langTitle');
+  $('#search').placeholder = t('search');
+  $('#lbl-total').textContent = t('totalLearned');
+  $('#play-all').textContent = t('playAll');
+  $('#play-tpl').textContent = t('playTpl');
+  $('#slow-mode').textContent = slowMode ? t('slowOn') : t('slowOff');
+  $('#toggle-ru').textContent = document.body.classList.contains('show-all-ru') ? t('ruOn') : t('ruOff');
+  $('#reset').textContent = t('reset');
+  $('#hint').textContent = t('hint');
+  if (!showUniversal && (!TOPICS[current] || !$('#t-title').textContent || $('#t-title').textContent === 'Выбери тему' || $('#t-title').textContent === 'Thema auswählen')) {
+    $('#t-title').textContent = t('chooseTopic');
+  }
+  applyTheme(document.documentElement.dataset.theme || 'light', false);
+  renderTopics();
+  renderTopic();
+}
+
+applyTheme(document.documentElement.dataset.theme || 'light', false);
+$('#theme').onclick = () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+$('#lang').onclick = () => { lang = lang === 'de' ? 'ru' : 'de'; localStorage.setItem(KEY_LANG, lang); applyLang(); };
+
+$('#search').oninput = e => { searchTerm = e.target.value.trim().toLowerCase(); renderTopics(); };
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && document.activeElement !== $('#search') && !/input|select|textarea/i.test(document.activeElement.tagName)){
+    e.preventDefault(); $('#search').focus();
+  }
+  if (e.key === 'Escape' && document.activeElement === $('#search')){
+    $('#search').value = ''; searchTerm = ''; renderTopics(); $('#search').blur();
+  }
+});
+
+$('#play-all').onclick = () => {
+  stopAll();
+  const token = ++queueToken;
+  if (showUniversal) {
+    collapsedUBlocks.clear();
+    renderTopic();
+    const items = [];
+    UNIVERSAL_BLOCKS.forEach(block => block.items.forEach((l,j) => {
+      items.push({text:l.de, el: document.querySelector('.line[data-uline="'+block.id+'"][data-line="'+j+'"]')});
+    }));
+    playSequence(items, token);
+    return;
+  }
+  const items = TOPICS[current].lines.map((l, j) => ({text: l.de, el: document.querySelector('.line[data-line="' + j + '"]')}));
+  playSequence(items, token);
+};
+$('#play-tpl').onclick = () => {
+  stopAll();
+  const token = ++queueToken;
+  if (showUniversal) {
+    collapsedUBlocks.clear();
+    renderTopic();
+    const items = [];
+    UNIVERSAL_BLOCKS.forEach(block => block.items.forEach((l,j) => {
+      items.push({text:l.de, el: document.querySelector('.line[data-uline="'+block.id+'"][data-line="'+j+'"]')});
+    }));
+    playSequence(items, token);
+    return;
+  }
+  const items = (TOPICS[current].templates || []).map((t, k) => ({text: t, el: document.querySelector('.tpl[data-tpl="' + k + '"]')}));
+  playSequence(items, token);
+};
+$('#stop').onclick = stopAll;
+$('#slow-mode').onclick = () => {
+  slowMode = !slowMode;
+  $('#slow-mode').textContent = slowMode ? t('slowOn') : t('slowOff');
+};
+$('#toggle-ru').onclick = () => {
+  const on = document.body.classList.toggle('show-all-ru');
+  $('#toggle-ru').textContent = on ? t('ruOn') : t('ruOff');
+  $('#toggle-ru').classList.toggle('primary', on);
+};
+$('#reset').onclick = () => {
+  if (!confirm(t('resetConfirm'))) return;
+  learned = new Set();
+  localStorage.removeItem(KEY_LEARNED);
+  renderTopics(); renderTopic();
+};
+$('#rate').value = localStorage.getItem(KEY_RATE) || '0.9';
+$('#rate').oninput = () => localStorage.setItem(KEY_RATE, $('#rate').value);
+
+if (window.speechSynthesis) speechSynthesis.onvoiceschanged = loadVoices;
+loadVoices();
+applyLang();
+showTopic(0);
+</script>
+</body>
+</html>
